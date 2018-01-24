@@ -23,7 +23,78 @@ These features were added because it is a requirement for each electronic invoic
 An account with monthly service with any of the EIGSP companies is required for this application to work. Such a service costs approximately $40 a month as of 2017.
 
 ## 4. Installation
+To install this application, you must have ERPNext up and running.
+### 4.1 Login to your ERPNext server vía SSH
+
+`ssh [user]@[server-address]`
+
+### 4.2 Go to the frappe-bench directory
+
+`cd /home/frappe/frappe-bench/`
+
+### 4.3 Change to the frappe user, (or the user different from root that you installed erpnext with)
+
+`su frappe`
+
+### 4.4 Use the bench get-app command
+
+`bench get-app https://github.com/sihaysistema/factura_electronica_gt.git`
+
+### 4.5 Install the application - Part 1
+
+`bench install-app factura_electronica`
+
+### 4.6 Install the application - Part 2
+
+**4.6.1** On the web browser, start a session on erpnext (login to erpnext)
+
+**4.6.2** Go to **Setup > Applications > Application Installer**
+
+**4.6.3** Click on **Select Category...**
+
+**4.6.4** Select **Not set**
+
+**4.6.5** You will see the icon for our app and **Factura Electronica**, with a purple **Install** button. Click on it.
+
+**4.6.6** Done!
+
 ## 5. Configuration
+
+### 5.1 Units of Measure
+
+You must modify all frequently units of measure to have three digit codes, as per INFILE's Units of Measure Catalog: "Catalogo Unidades de Medida". Please see the Wiki Page listing the accepted Units of Measure code.
+To do this: 
+**Desk > Stock > Tools > Unit of Measure (UOM)**
+
+Click on the desired **Unit of Measure** Example: _Nos._ or _Unit_
+
+You will now see a new field: "Codigo Unidad de Medida"
+
+Select **one** of any of these acceptable three digit codes, without leading or trailing spaces from the Units of Measure Catalog:
+* **UN**
+* **UND**
+* **UNI**
+
+Save
+
+### 5.2 Series configuration
+You need to add the series given to you by your Electronic Invoice Service provider to the **Sales Invoice** DocType
+
+**Setup > Data > Naming Series**
+
+Where it says Select Transaction, select **Sales Invoice**
+
+Follow the rules to enter the series on each separate line, using data furnished by your Electronic Invoice Service Provider, for example:
+
+FACE63XX.
+NDE65XYZ.
+NCE64XYZ.
+
+Mark the check that says "User must always select".
+
+Click Update
+
+
 For each Sales Item UOM, you need to manually enter the suggested three digit code.
 For each Item which has an excise tax, you need to enter the amount per UOM, and the account where you wish to record the tax. Taxes for sales items usually go on a Liability account designed for that purpose: "Excise Tax Payable". Taxes for purchase items usually go on an Expense account for that purpose: "Excise Taxes Paid".
 In the configuration pane, the credentials to access the EIGSP's API service must be entered. Some other configurations mus t be set (*more to come*).
