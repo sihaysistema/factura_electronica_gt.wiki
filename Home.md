@@ -80,13 +80,13 @@ Save
 ### 5.2 Series configuration
 You need to add the series given to you by your Electronic Invoice Service provider to the **Sales Invoice** DocType
 
-**Setup > Data > Naming Series**
+**Desk > Setup > Data > Naming Series**
 
 Where it says Select Transaction, select **Sales Invoice**
 
 Follow the rules to enter the series on each separate line, using data furnished by your Electronic Invoice Service Provider, for example:
 
-FACE63XX.
+FACE63XY.
 NDE65XYZ.
 NCE64XYZ.
 
@@ -94,21 +94,86 @@ Mark the check that says "User must always select".
 
 Click Update
 
-
-For each Sales Item UOM, you need to manually enter the suggested three digit code.
+### SKIP 5.3 Configure excise taxes (Pending, SKIP!!)
 For each Item which has an excise tax, you need to enter the amount per UOM, and the account where you wish to record the tax. Taxes for sales items usually go on a Liability account designed for that purpose: "Excise Tax Payable". Taxes for purchase items usually go on an Expense account for that purpose: "Excise Taxes Paid".
-In the configuration pane, the credentials to access the EIGSP's API service must be entered. Some other configurations mus t be set (*more to come*).
+
+### 5.4 Configure your access credentials, parameters and invoice series for the EIGSP
+
+Go to **Desk > Factura Electronica > Setup > Configuracion Factura Electronica**
+
+**5.4.1** Click on "New"
+
+Servicio Factura Electronica: **ACTIVAR**  (Activated)
+
+Generacion Factura: **MANUAL**
+*MANUAL: User presses a button in a valid Sales Invoice to generate it. 
+*AUTOMATICO: Electronic invoice is immediately generated upon validating a Sales Invoice in ERPNext. This is useful for POS sales where time is of the essence. We estimate it takes 2 seconds to generate it.
+
+**5.4.2** Credentials:
+
+Clave: **A 64 character Hexadecimal value, furnished by EIGSP**
+Example: **BCA8C5C85D0FE9BC781AE1E2D7502BF62474B131C3D5AC2A237D23E82A2AAC33**
+
+Usuario:  Username furnished by EIGSP
+
+Validador: **false**
+
+Codigo Establecimiento: **1** (Option to change will be added in the future), verify the pre-agreed number with your EIGSP
+
+Descripcion Otro Impuesto: N/A (Remnants of development, will be removed in future releases)
+
+Importe Exento: 0 (Remnants of development, will be removed in future releases)
+
+Importe Otros Impuestos: 0 (Remnants of development, will be removed in future releases)
+
+ID Dispositivo: **001**  Verify with service provider, will have options for more devices according to POS profiles to enable multiple devices generating invoices.
+
+NIT GFACE: 12521337  (Fixed number, the Tax ID of service provider.)
+
+Importe Total Exento: 0 (Remnants of development, will be removed in future releases)
+
+Afecto al regimen 29-89: YES or NO (Unchecked).  Default: **NO**
+
+Regimen ISR: **RET_DEFINITIVA**  Consult with your accountant to chose the proper value.
+
+**5.4.3** Series configuration
+
+Click on **Add Row** to add a row.
+
+The first item will be a drop down where you can select the series configured previously in Setup (Step 5.2)
+
+Select the Document Type according to EIGSP. For an electronic Sales Invoice, select **FACE**
+
+Enter the Series name furnished by your EIGSP, usually a pair or trio of UPPERCASE letters, such as **XY** as seen on the last digits before the period dividing numbering in the naming series specified previously. Example: For **FACE63XY.** the data in this field would be: **DB**
+
+Enter the resolution number furnished by your EIGSP.  Example: **2018567801913406**
+
+If no more fields are visible, click on the down ▼ arrow to see the remaining fields in a pop up dialog.
+Enter the resolution date furnished by your EIGSP. Example: **01-10-2017**
+
+Enter the Fiscal Authority's two digit code for this document type: **63**
+
+Finally, select the Document status: **ACTIVO**. Status can also be **INACTIVO** or inactive.
+
 
 ## 5. Usage
 ### New Sales Invoices
 From the Desk, go to Accounts> Sales Invoice
+
 Click on New
+
 Enter the Customer, Items, Quantity, price, taxes, etc.
+
 Save
+
 Verify data is correct
+
 Submit for validation in ERPNext
+
 Click on "Generate Electronic Invoice"
+
 The data will be automatically sent to the server and a signed public key returned (CAE)
+
 This confirms that the Tax Authority has received notice of the Sales Invoice and has it on record.
 If no public key has been returned, the Electronic Invoice has not been created.
 
