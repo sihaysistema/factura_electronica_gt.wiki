@@ -18,7 +18,7 @@ These features were added because it is a requirement for each electronic invoic
 * Specify the account on which the excise tax for a Sales Invoice or a Purchase Invoice will be tallied.
 * Automatically estimate and account for the correct taxes when items with excise taxes are present on the Sales or Purchase Invoices 
 * Automatically sets the pre-configured account for recording excise taxes for Sales and Purchase invoices.
-
+* Given the compliance need for excise taxes such as fuel, tobacco, alcohol, cement, and others, each Item now has three checkboxes to specify if item is fuel, a good or a service. This division allows local accountants to generate a purchase book (Libro de Compras) in the format specified by the local tax authority (SAT), by using these selectors to categorize individual items in the Sales Invoice, adding each category properly, estimating their sales tax, net of excise tax properly, and then simply showing these totals in a Sales Invoice report with the proper fields (columns) chosen.
 ## 3. Requirements
 An account with monthly service with any of the EIGSP companies is required for this application to work. Such a service costs approximately $40 a month as of 2017.
 
@@ -87,7 +87,9 @@ Where it says Select Transaction, select **Sales Invoice**
 Follow the rules to enter the series on each separate line, using data furnished by your Electronic Invoice Service Provider, for example:
 
 FACE63XY.
+
 NDE65XYZ.
+
 NCE64XYZ.
 
 Mark the check that says "User must always select".
@@ -157,7 +159,9 @@ Finally, select the Document status: **ACTIVO**. Status can also be **INACTIVO**
 
 
 ## 5. Usage
+
 ### New Sales Invoices
+
 From the Desk, go to Accounts> Sales Invoice
 
 Click on New
@@ -184,6 +188,10 @@ Open each invoice and click on "Generate Electronic Invoice".
 ## 6. Upcoming Features
 * POS Support: Generate the electronic invoice automatically upon registering a sale form the POS module, and print it immediately. Requires a working internet connection service for proper functioning.
 * Automated selection of three digit codes based on existing UOMs (Bayesian or AI derived selection?)
+* Porting this application other doctypes such as the purchase invoice so that data is properly calculated from a quotation all the way to the final invoice (Purchase and Sales sides), to provide complete data even before an invoice is created in ERPNext.
+* Print format for Purchase Book (Libro de Compras) amd (Libro de Ventas) for tax declaration purposes
+* Data format for submitting the Sales and Purchase Book using web based services, manually
+* Data format for submitting these tax declarations directly to the tax authority with proper credentials.
 
 ## 7. Supported Electronic Invoice Generation Services
 * [Infile](https://www.infile.com/app/index.php)
