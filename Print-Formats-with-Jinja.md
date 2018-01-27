@@ -2,6 +2,26 @@ The idea of this application is to prevent the problems created by pre-printed s
 
 Now, we can simply just output the data anywhere, but customers will want specific formatting anyway, so some previous work we had done is relevant to this topic.
 
+Jinja is a templating engine. It allows users to format data with full unicode support, with Python.
+
+In ERPNext, the user can define print templates in HTML and CSS with Jinja templating for Server-side rendering.  The HTML allows the user control of which kind of elements appear on a printable page. CSS helps define styles for wide usage in the HTML page that will be rendered. So far we have a way to place and format the elements on the page, but the power of Jinja comes from enabling the insertion of previously defined variables, whose specific values are called when rendering the document to serve it or output.  The beauty of it is that it is easily mixed with an HTML (or other) document.
+
+In our particular case having Jinja available in a print format allows us to pull data from the DocType being printed, and beyond.
+
+# ## Synopsis Squared²
+The original synopsis is [here](http://jinja.pocoo.org/docs/2.10/templates/#synopsis)
+Three main components:
+Statements  {% ... %}
+Expressions {{ ... }}
+Comments {# ... #}
+Line Statements #  ... ##
+
+Following are some ideas and suggestions that we have found are effective in creating ERPNext based Jinja print formats / templates.
+
+
+
 I will expand this section covering some details of how we configure a Custom Format to print exactly where we want on a page.
+
+
 
 https://discuss.erpnext.com/t/designing-print-format-for-pre-printed-papers/20273
