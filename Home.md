@@ -23,7 +23,8 @@ These features were added because it is a requirement for each electronic invoic
 An account with monthly service with any of the EIGSP companies is required for this application to work. Such a service costs approximately $40 a month as of 2017.
 
 ## 4. Installation
-To install this application, you must have ERPNext up and running.
+To install this application, you must have ERPNext up and running. Please note: This will only work in self-deployed instances of ERPNext installations as of February 2018. Work is underway to bring the excise tax portion to the ERPNext software core.
+
 ### 4.1 Login to your ERPNext server vía SSH
 
 `ssh [user]@[server-address]`
