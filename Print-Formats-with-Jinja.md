@@ -3,10 +3,7 @@ The idea of this application is to prevent the problems created by pre-printed s
 Customers will want specific formatting anyway, so some previous work we had done is relevant to this topic.
 
 Jinja is a templating engine. It allows users to format data with full unicode support, with Python, CSS and HTML.
-![Python](assets/2018-card-python.png  =60)
-![HTML](assets/2018-card-html5.png  =60)
-![CSS](assets/2018-card-css5.png  =60)
-![Jinja](assets/2018-card-jinja.png  =60)
+
 <img src="assets/2018-card-python.png" alt="Python Logo" style="width: 100px;"/>
 <img src="assets/2018-card-html5.png" alt="HTML Logo" style="width: 100px;"/>
 <img src="assets/2018-card-css5.png" alt="CSS Logo" style="width: 100px;"/>
