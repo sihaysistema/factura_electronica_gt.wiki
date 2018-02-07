@@ -34,36 +34,43 @@ Please use the following reference to add three-digit codes to your existing or 
 | BLT         | Bultos                              | Bundle                                |
 | BOC         | Bocina                              | Horn                                  |
 | BOL         | Bolsa                               | Bag                                   |
-| BOT         | Bote                                |                                       |
-| BRA         | Bracket                             |                                       |
-| BRL         | Barril                              |                                       |
-| BSA         | Bolsa                               |                                       |
-| BTL         | Botella                             |                                       |
-| C/U         | Unidad                              |                                       |
-| C10         | Caja de 10                          |                                       |
-| C5          | Caja de 5                           |                                       |
-| C6          | Caja de 6                           |                                       |
-| CAJ         | Cajas                               |                                       |
-| CAM         | Camara                              |                                       |
-| CAN         | Caneca                              |                                       |
-| CAS         | Case                                |                                       |
-| CEL         | Celular                             |                                       |
-| CIE         | Ciento                              |                                       |
-| CIL         | Cilindro                            |                                       |
-| CIN         | Cinta                               |                                       |
-| CIR         | Circulos                            |                                       |
-| CJ          | Caja                                |                                       |
-| CM          | Centimetro                          |                                       |
-| CIN         | Cinta                               |                                       |
-| CIR         | Circulos                            |                                       |
-| CJ          | Caja                                |                                       |
-| CM          | Centimetro                          |                                       |
-| CMA         | Camionada                           |                                       |
-| CON         | Conector                            |                                       |
-| COP         | Copa                                |                                       |
-| COR         | Patch Cord                          |                                       |
-| CPU         | CPU                                 |                                       |
-| CSE         | Carrete                             |                                       |
-| CSE         | Case                                |                                       |
-| COP         | Copa                                |                                       |
-| CTO         | Cuarto de Galon                     |                                       |
+| BOT         | Bote                                | Bottle                                |
+| BRA         | Bracket                             | Bracket                               |
+| BRL         | Barril                              | Barrel                                |
+| BSA         | Bolsa                               | Bag                                   |
+| BTL         | Botella                             | Canister                              |
+| C/U         | Unidad                              | Unit   C/U = Cada Uno = For Each      |
+| C10         | Caja de 10                          | Box of 10                             |
+| C5          | Caja de 5                           | Box of 5                              |
+| C6          | Caja de 6                           | Box of 6                              |
+| CAJ         | Cajas                               | Boxes                                 |
+| CAM         | Camara                              | Camera                                |
+| CAN         | Caneca                              | Can                                   |
+| CAS         | Case                                | Case                                  |
+| CEL         | Celular                             | Cellular                              |
+| CIE         | Ciento                              | Hundred                               |
+| CIL         | Cilindro                            | Cylinder                              |
+| CIN         | Cinta                               | Tape                                  |
+| CIR         | Circulos                            | Circles                               |
+| CJ          | Caja                                | Box                                   |
+| CM          | Centimetro                          | Centimeter                            |
+| CIN         | Cinta                               | Tape                                  |
+| CIR         | Circulos                            | Circles                               |
+| CJ          | Caja                                | Box                                   |
+| CM          | Centimetro                          | Centimeter                            |
+| CMA         | Camionada                           | Truckload                             |
+| CON         | Conector                            | Connector                             |
+| COP         | Copa                                | Cup                                   |
+| COR         | Patch Cord                          | Patch Cord                            |
+| CPU         | CPU                                 | CPU                                   |
+| CSE         | Carrete                             | Spool                                 |
+| CSE         | Case                                | Case                                  |
+| CTO         | Cuarto de Galon                     | Quarter Gallon                        |
+| CTP         | Caja de Two Pack                    | Two Pack Box                          |
+| CUB         | Cubeta                              | Bucket                                |
+| DEC         | Decena                              | Ten count                             |
+| DIA         | Dia                                 | Day                                   |
+| DIC         | Dieciseis                           | Dieciseis                             |
+| DIS         | Disco                               | Disc                                  |
+
+
