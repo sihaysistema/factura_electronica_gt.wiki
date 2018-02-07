@@ -3,7 +3,10 @@ The idea of this application is to prevent the problems created by pre-printed s
 Customers will want specific formatting anyway, so some previous work we had done is relevant to this topic.
 
 Jinja is a templating engine. It allows users to format data with full unicode support, with Python, CSS and HTML.
-
+![Python](assets/2018-card-python.png)
+![HTML](assets/2018-card-html5.png)
+![CSS](assets/2018-card-css5.png)
+![Jinja](assets/2018-card-jinja.png)
 
 In ERPNext, the user can define print templates in HTML and CSS with Jinja templating for Server-side rendering.  The HTML allows the user control of which kind of elements appear on a printable page. CSS helps define styles for wide usage in the HTML page that will be rendered. This example / tutorial will let you merge all the necessary data on the page leveraging the power of Jinja by enabling the insertion of previously defined variables, whose specific values are called when rendering the document to serve it or output. The beauty of it is that it is easily mixed with an HTML (or other) document.
 
