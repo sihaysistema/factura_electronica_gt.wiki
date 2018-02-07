@@ -61,8 +61,9 @@ Please use the following reference to add three-digit codes to your existing or 
 | CMA         | Camionada             |
 | CON         | Conector              |
 | COP         | Copa                  |
+| COR         | Patch Cord            |
+| CPU         | CPU                   |
+| CSE         | Carrete               |
+| CSE         | Case                  |
 | COP         | Copa                  |
-| COP         | Copa                  |
-| COP         | Copa                  |
-| COP         | Copa                  |
-| COP         | Copa                  |
+| CTO         | Cuarto de Galon       |
