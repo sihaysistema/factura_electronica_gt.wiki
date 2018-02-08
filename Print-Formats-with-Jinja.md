@@ -848,23 +848,65 @@ We place the title. Again, with a Jinja declaration `{{ }}`. Notice that we are 
 ````
 
 ### Naming Series placement
-We place the Title of and series of the numbering series. Again, with a Jinja declaration `{{ }}`. We use the clean_series variable after removing the period with a Jinja Statement `{% %}`.
+We place the Title of  the numbering series. Again, with a Jinja declaration `{{ }}`. We use the clean_series variable after removing the period with a Jinja Statement `{% %}`.
 
 ````
-<!-- 2.5 Title Begins -->
+<!-- 2.5 Naming Series Begins -->
 <span class="doc-serie">
 <p class="doc-serie">{{ _("SERIE") }}: {{ clean_series }}
 </p>
 </span>
-<!-- 2.5 Title Ends -->
+<!-- 2.5 Naming Series Ends -->
 ````
+### Numbering Series placement
+We place the actual numbering series. Again, with a Jinja declaration preceded  by a translatable text (for the future) `{{ }}`.
+
+```
+<!-- 2.6 Title Begins -->
+<span class="doc-correlativo">
+<p class="doc-correlativo">{{ _("No.") }}: {{ doc.name }}</p>
+</span>
+<!-- 2.6 Title Ends -->
+```
+
+### Invoicing company address
+We place the three lines for the address. The styles help change each line style, but the data actually included is different and modifiable.  In this case we use one line for the actual address, another for the secondary location data, country (changing it all to uppercase with Pythons `upper()` method, followed by city, and postal code. Then the final line holds the telephone number, which is not required but rather requested by some customers.
+
+```
+<!-- 2.7 Invoicing company address Begins -->
+<span class="address1">
+<p class="address1">{{ address_fields.address_line1 }}, </p>
+</span>
+<span class="address2">
+<p class="address2">{{ address_fields.address_line2 }} {{ address_fields.country.upper() }}, {{ address_fields.city }}, C.A., {{ address_fields.pincode}}</p>
+</span>
+<span class="address3">
+<p class="address3">TELÉFONO: {{ address_fields.phone }}</p>
+</span>
+<!-- 2.7 Invoicing company address Ends -->
+```
+
+### Email of invoicing company
+We now place the email address, as requested by the customer for this example.
+
+```
+<!-- 2.8 Invoicing company email Begins -->
+<span class="company_email">
+<p class="company_email">{{ address_fields.email_id}} /</p>
+</span>
+<!-- 2.8 Invoicing company email Ends -->
+```
+
 
 ## Benefits of these methods
 1. You can create a print format that will allow printing on an existing invoice format. If you measure the existing page and the element positions and transfer those measurements here, you will be able to print them accurately.
 2. Despite the lenghiness, and not being a best practice, it is an effective and highly controllable methodology. Use this only as a base to create your own Jinja print formats. It is by no means a definitive method, but rather a proposal of a practice that gave us excellent results.
 
+## Tips for usage of these methods
+1. Feel free to change, mix and match elements from this tutorial to suit your  needs. Initially I suggest changing the location of an element in the CSS style declaration, then viewing the result. Then work from there to move it around the page, change the width, height, colors, fonts, images, etc.  so you can best reflect what you want to print.  For a pre-printed format, change the border in the table CSS to 0, so that only the text is printed.
+2. If using a monochrome printer (thermal, or otherwise), use high contrasting colors: Black on white, etc. However I have not tried this on a high contrast printer, and do trial and error.
 
-## Suggestions
+## Suggestions and Comments
 If you disagree with any portion of this, criticism will be welcome below, but only as an effective functioning suggestion. Critcism for criticism's sake is not welcome, as our goal is to improve this process for the user's benefits. Let's save any frustration and focus on better practices to simplify this.
 
 
