@@ -969,7 +969,7 @@ This is where most of the magic happens with Jinja, and where its power allows y
 ```
 <!-- 3.5 Item Table Begins -->
 <span class="articulos">
-    <table class="items-dula">
+    <table class="items-example">
         <tbody>
             <tr>
                 <td class="cantidad-header"><p class="descripcion-header">CANTIDAD</p></td>
@@ -992,7 +992,7 @@ This is where most of the magic happens with Jinja, and where its power allows y
                 {%- endfor -%}
         </tbody>
     </table>
-    <table class="items-dula-footer">
+    <table class="items-example-footer">
         <tbody>
             <tr><td></td></tr>
         </tbody>
