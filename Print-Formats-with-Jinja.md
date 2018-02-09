@@ -172,7 +172,7 @@ TIP: If a CSS style is not loading properly, try appending the text `!important!
 {% set left_logo = 0.74 %}
 
 /* Indicate the path to the image */
-{% set logo_path_to_image = "/files/dula-factura-gr.jpg" %}
+{% set logo_path_to_image = "/files/example-factura-gr.jpg" %}
 
 /* Indicat the Alternate text for the image (in case the link is not loaded, this text will be displayed */
 {% set logo_alt_text = "◎ Company logo alternate" %}
@@ -528,8 +528,8 @@ FIXME:  There is a particular way on declaring table headers on a table, and I s
 
 ```
 /* Indicate the starting position of the table in cm from top and left */
-{% set top_articulos = 9.85 %}
-{% set left_articulos = 0.8 %}
+{% set top_items = 9.85 %}
+{% set left_items = 0.8 %}
 
 /* Indicate the height of the header for the table in pixels */
 {% set height_encabezado = 22 %}
@@ -562,14 +562,14 @@ In this particular case, I found it effective to declare two different tables, o
 
 
 ```
-span.articulos{
+span.items{
 position: absolute;
-top: {{ corrected_top_articulos }}cm;
-left: {{ corrected_left_articulos }}cm;
+top: {{ corrected_top_items }}cm;
+left: {{ corrected_left_items }}cm;
 width:
 }
 
-table.items-dula{
+table.items-example{
 width: {{ corr_item_table_width }}cm;
 font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
 /*height: 1cm;*/
@@ -586,7 +586,7 @@ border-style: solid;
 border-color: #99989a !important;
 }
 
-table.items-dula-footer{
+table.items-example-footer{
 width: {{ corr_item_table_width }}cm;
 font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
 /*height: 1cm;*/
@@ -896,7 +896,163 @@ We now place the email address, as requested by the customer for this example.
 </span>
 <!-- 2.8 Invoicing company email Ends -->
 ```
+### Website of invoicing company
+Another requirement of our customer is to have the website listed.
 
+```
+<!-- 2.9 Invoicing company website Begins -->
+<span class="company_website">
+<p class="company_website">{{ company_fields.website}}</p>
+</span>
+<!-- 2.9 Invoicing company website Ends -->
+```
+
+### Invoicing company name
+The name
+
+```
+<!-- 3.0 Invoicing company name Begins -->
+<span class="doc-nombre-empresa">
+<p class="doc-nombre-empresa">{{ doc.company }}</p>
+</span>
+<!-- 3.0 Invoicing company name Ends -->
+```
+
+### Invoicing company Tax Id
+A requirement for invoices issued in Guatemala, the issuing company must print its tax ID
+
+```
+<!-- 3.1 Invoicing company Tax ID Begins -->
+<span class="doc-tax-id-empresa">
+<p class="doc-tax-id-empresa">NIT: {{ company_fields.nit_face_company}}</p>
+</span>
+<!-- 3.1 Invoicing company Tax ID Ends -->
+```
+
+### Document Date
+I used this reference: [Python Formatting a date in Jinja](https://stackoverflow.com/questions/4830535/python-how-do-i-format-a-date-in-jinja2), however frappe has its own date formatting method which we use here.
+
+```
+<!-- 3.1 Posting Date Begins -->
+<span class="fecha-documento">
+<p class="fecha-documento">LUGAR Y FECHA: {{ address_fields.city }}, {{ doc.get_formatted("posting_date") }}</p>
+</span>
+<!-- 3.1 Posting Date Ends -->
+```
+
+### Customer Name, Address and Taxpayer ID
+Here we print the customer name, billing address and Taxpayer ID.  It is important that you configure the Customers address with the check for "Is Billing Address", otherwise it will not appear here.
+
+```
+<!-- 3.2 Customer name Begins -->
+<span class="razon-social">
+<p class="razon-social">NOMBRE: {{ doc.customer_name }}</p>
+</span>
+<!-- 3.2 Customer name Ends -->
+
+<!-- 3.3 Customer address Begins -->
+<span class="direccion">
+<p class="direccion">DIRECCIÓN: {{ doc.billing_address }}</p>
+</span>
+<!-- 3.3 Customer address Ends -->
+
+<!-- 3.4 Customer Taxpayer ID Begins -->
+<span class="nit">
+<p class="nit">NIT: {{ frappe.db.get_value("Customer", doc.customer, "tax_id") }}</p>
+</span>
+<!-- 3.4 Customer Taxpayer ID Ends -->
+```
+
+### Item Table
+This is where most of the magic happens with Jinja, and where its power allows you to print lines conditionally using a for loop.
+
+```
+<!-- 3.5 Item Table Begins -->
+<span class="articulos">
+    <table class="items-dula">
+        <tbody>
+            <tr>
+                <td class="cantidad-header"><p class="descripcion-header">CANTIDAD</p></td>
+                <td class="descripcion-header"><p class="descripcion-header">DESCRIPCIÓN</p></td>
+                <td class="precio_unitario-header"><p class="precio_unitario-header">PRECIO UNITARIO</p></td>
+                <td class="valor_subtotal-header"><p class="valor_subtotal-header">VALOR</p></td>
+            </tr>
+            {%- for item in doc.items  -%}
+            <tr>
+                <td class="cantidad"><p class="cantidad">{{ item.qty }}</p></td>
+                <td class="descripcion">
+                <p class="descripcion">
+                {%- if item.item_name != item.item_code -%}
+                {{ item.item_name }}{%- endif -%}
+                </p>
+                </td>
+                <td class="precio_unitario"><p class="precio_unitario">{{ item.get_formatted("rate") }}</p></td>
+                <td class="valor_subtotal"><p class="valor_subtotal">{{ item.get_formatted("amount") }}</p></td>
+            </tr>
+                {%- endfor -%}
+        </tbody>
+    </table>
+    <table class="items-dula-footer">
+        <tbody>
+            <tr><td></td></tr>
+        </tbody>
+    </table>
+</span>
+<!-- 3.5 Item Table Ends -->
+```
+### Total in Words section
+This section encases all the items, and it is the footer of the table.
+
+```
+<!-- 3.6 Total in Words Begins -->
+<span class="total-en-letras">
+    <!-- ### We opted to cut the first three letters of the format that ERPNext provides for monetary amounts (Three letter code) for this customer, since they will not be accepting any payments in other currencies. ## -->
+    <!-- ### It is not affected the Global default of "Hide Currency Symbol" / "Ocultar el símbolo de moneda"## , this is why we used it. -->
+    {% set in_words_without_first_3 = doc.get_formatted("base_in_words") %}
+    {% set en_letras_length = in_words_without_first_3|length %}
+    {% set en_letras_limpio = in_words_without_first_3[3:en_letras_length] %}
+    <p class="total-en-letras">CANTIDAD EN LETRAS: {{ en_letras_limpio }}</p>
+</span>
+<!-- 3.6 Total in Words Ends -->
+```
+### Grand total
+This is the grand total for the invoice in numbers.
+
+```
+<!-- 3.7 Grand Total Begins -->
+<span class="total">
+<p class="total">TOTAL {{ doc.get_formatted("grand_total") }}</p>
+</span>
+<!-- 3.7 Grand Total Ends -->
+```
+
+### Digital Signature and other Fiscally required data
+The digital signature for invoices which were validated wsith the fiscal authority through a paid service, a requirement for printing on plain paper.
+
+```
+<!-- 3.8 Digital Signature Begins -->
+<span class="cae">
+<p class="cae">{%- if doc.cae_factura_electronica != None -%}
+{{ firma_digital }} {{ doc.cae_factura_electronica }}{%- endif -%}</p>
+</span>
+<!-- 3.8 Digital Signature Ends -->
+
+<!-- 3.9 Fiscally required data Begins -->
+<span class="resolucion">
+<p class="resolucion">{{ dte_part1 }}{{ config_series_fields.numero_resolucion }}{{ dte_part2 }}{{ config_series_fields.fecha_resolucion }}{{ dte_part3 }}{{ config_series_fields.secuencia_infile }}{{ dte_part4 }} 1 {{ dte_part5 }} 1000000 {{ dte_part6 }} INFILE {{ dte_part7 }} {{ config_facelec.nit_gface}}</p>
+</span>
+<!-- 3.9 Fiscally required data Ends -->
+```
+
+### Closing all the remaining HTML elements
+Finally, close the table `</div>` and the main container `</div>` for the document.
+
+```
+</div>
+</div>
+```
+## Conclusion
+So far, this document has covered some of the most essential elements for a legally compliant invoice. It is clearly not trivial, and the amount of code written is a lot.  This is my extended initial code, and it surely can be shortened and made more concise.  I opted to share this version because it shows the possibility of changing every detail you desired.
 
 ## Benefits of these methods
 1. You can create a print format that will allow printing on an existing invoice format. If you measure the existing page and the element positions and transfer those measurements here, you will be able to print them accurately.
@@ -909,5 +1065,5 @@ We now place the email address, as requested by the customer for this example.
 ## Suggestions and Comments
 If you disagree with any portion of this, criticism will be welcome below, but only as an effective functioning suggestion. Critcism for criticism's sake is not welcome, as our goal is to improve this process for the user's benefits. Let's save any frustration and focus on better practices to simplify this.
 
-
-https://discuss.erpnext.com/t/designing-print-format-for-pre-printed-papers/20273
+## References
+[Designing print format for pre-printed papers - ERPNext discussion forums](https://discuss.erpnext.com/t/designing-print-format-for-pre-printed-papers/20273)
