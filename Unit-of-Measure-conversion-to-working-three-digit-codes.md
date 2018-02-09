@@ -72,5 +72,23 @@ Please use the following reference to add three-digit codes to your existing or 
 | DIA         | Dia                                 | Day                                   |
 | DIC         | Dieciseis                           | Dieciseis                             |
 | DIS         | Disco                               | Disc                                  |
-
+| DOC         | Docenas                             | Dozens                                |
+| DSP         | DVD                                 | DVD                                   |
+| EA          | Unidad                              | Unit                                  |
+| ELE         | Electrodo                           | Electrode                             |
+| EP          | Elemento Publicitario               | Marketing element                     |
+| EPM         | Elemento Publicitario Multiple      | Multiple Marketing Element            |
+| EQU         | Equipo                              | Equipment                             |
+| ESC         | Escritorio                          | Desk                                  |
+| EST         | EST                                 | EST                                   |
+| ETI         | Etiqueta                            | Sticker                               |
+| FAR         | Fardos                              | Bales                                 |
+| FPK         | Four Pack                           | Four Pack                             |
+| FR          | Frasco                              | Jar                                   |
+| FRA         | Frasco                              | Jar                                   |
+| FRD         | Fardo                               | Bales                                 |
+| FT          | Pie                                 | Foot                                  |
+| FT3         | Pie Cúbico                          | Cubic Foot                            |
+| FUE         | Fuente                              | Font                                  |
+| FT3         | Pie Cúbico                          | Cubic Foot                            |
 
