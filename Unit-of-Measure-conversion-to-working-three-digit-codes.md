@@ -1,10 +1,17 @@
-# Unit of Measure Catalog - Catalogo Unidades de Medida
+# Let's Talk about Stuff
+There are two ways to approach this.  You can either skip the video below and go straight to the ways we measure **Stuff**, 
+and when you are bored enough, come back to watch George Carlin's stuff video.  Or you can watch it right now and enjoy dealing
+with the **Stuff** below involving measuring **Stuff**.  As trivial as this whole thing is, it is crucial for managing your business.
 
-## 1. Purpose
+[George Carlin's Comic Relieft: "Stuff"](https://www.youtube.com/watch?v=MvgN5gCuLac)
+
+## Unit of Measure Catalog - Catalogo Unidades de Medida
+
+### 1. Purpose
 This list is a compilation of the Units of Measured supported by the Electronic Invoice Generator Service Provider (EIGSP)
 as compliance with the tax authority in Guatemala, when submitting Electronic Invoices to obtain a digital signature validating them as legal documents.
 
-## 2. Existing codes
+### 2. Existing codes
 Please use the following reference to add three-digit codes to your existing or new Units of Measure. Unit names are in es_GT.  These codes are **required** for proper functioning of our application. You may use whichever name suits your needs for the UOM Name field, regardless of the Language you use in ERPNext. Despite the fact that some of these units might not apparently make sense, given duplicate codes or names, they are actually used in official data transfer with the Fiscal Authority in Guatemala.
 
 | Codigo/Code |    UOM Name / Nombre UDM (es_GT)    |     UOM Name / Nombre UDM (en_US)     |
@@ -98,4 +105,62 @@ Please use the following reference to add three-digit codes to your existing or 
 | GRM         | Gramo                               | Gram                                  |
 | GRS         | Gruesa                              | Gross                                 |
 | GW          | Giga Watts                          | Giga Watts                            |
-
+| HIL         | Hilo                                | Thread                                |
+| HOJ         | Hoja                                | Sheet                                 |
+| HOR         | Hora                                | Hour                                  |
+| IMP         | Impresora                           | Printer                               |
+| IN          | Pulgada                             | Inch                                  |
+| HIL         | Hilo                                | Thread                                |
+| INC         | Incubadora                          | Incubator                             |
+| JER         | Jeringa                             | Syringe                               |
+| JGO         | Juego                               | Set                                   |
+| JMB         | Jumbo                               | Jumbo Bag / Sack                      |
+| JUE         | Juego                               | Set                                   |
+| KG          | Kilogramo                           | Kilogramo                             |
+| KGM         | Kilogramo                           | Kilogramo                             |
+| KGS         | Kilogramos                          | Kilograms                             |
+| KIT         | Kit                                 | Kit                                   |
+| KLM         | Kilogramos                          | Kilograms                             |
+| KM2         | Kilometro Cuadraro                  | Square Kilometers                     |
+| KMR         | Kilometro Recorrido                 | Kilometers Travelled                  |
+| KV          | Kilo Voltios                        | Kilovolts                             |
+| KVA         | Kilo Voltios Amperios               | Kilovolt Amps                         |
+| KW          | Kilo Watt                           | Kilowatt                              |
+| KWH         | Kilo Watt Hora                      | Kilowatt Hour                         |
+| LAN         | Lanceta                             | Lancet                                |
+| LAP         | Laptop                              | Laptop                                |
+| LB          | Libra                               | Pound                                 |
+| LBE         | Libra Española                      | Spanish Pound                         |
+| LBS         | Libras                              | Pounds                                |
+| LEC         | Lector                              | Reader                                |
+| LIE         | Lienzo                              | Canvas                                |
+| LIT         | Literatura                          | Literature                            |
+| LMT         | Toneladas Metricas Liquidas         | Liquid Metric Tons                    |
+| LT          | Litro                               | Liter                                 |
+| LTA         | Lata                                | Can                                   |
+| LTR         | Litros                              | Liters                                |
+| LTS         | Litros                              | Liters                                |
+| M           | Metro                               | Meter                                 |
+| M2          | Metro Cuadrado                      | Square Meter                          |
+| M3          | Metro Cubico                        | Cubic Meter                           |
+| MDO         | Mano de Obra                        | Labor                                 |
+| MED         | Medio Kit                           | Half Kit                              |
+| MEM         | Memoria                             | Memory                                |
+| MDO         | Mano de Obra                        | Labor                                 |
+| MES         | Mes                                 | Month                                 |
+| MIL         | Millar                              | Thousand count                        |
+| MIN         | Mini Mouse                          | Mini Mouse                            |
+| ML          | Mililitro                           | Mililiter                             |
+| MLL         | Millar                              | Thousand count                        |
+| MLT         | Mililitros                          | Mililiters                            |
+| MM          | Milimetro                           | Milimeters                            |
+| MOC         | Mochila                             | Backpack                              |
+| MON         | Monitor                             | Monitors                              |
+| MOU         | Mouse                               | Mouse                                 |
+| MT          | Metro Lineal                        | Linear Meter                          |
+| MT2         | Metro Cuadrado                      | Square Meter                          |
+| MT3         | Metros Cubicos                      | Cubic Meters                          |
+| MM          | Milimetro                           | Milimeters                            |
+| MM          | Milimetro                           | Milimeters                            |
+| MTL         | Metros Lineales                     | Linear Meters                         |
+| MTR         | Metro                               | Meter                                 |
