@@ -89,6 +89,13 @@ Please use the following reference to add three-digit codes to your existing or 
 | FRD         | Fardo                               | Bales                                 |
 | FT          | Pie                                 | Foot                                  |
 | FT3         | Pie Cúbico                          | Cubic Foot                            |
-| FUE         | Fuente                              | Font                                  |
-| FT3         | Pie Cúbico                          | Cubic Foot                            |
+| FUE         | Fuente                              | Fountain                              |
+| GAL         | Galon                               | Gallon                                |
+| GAV         | Galon                               | Gallon                                |
+| GLO         | Gloves                              | Gloves                                |
+| GLS         | Galon                               | Gallon                                |
+| GR          | Gramo                               | Gram                                  |
+| GRM         | Gramo                               | Gram                                  |
+| GRS         | Gruesa                              | Gross                                 |
+| GW          | Giga Watts                          | Giga Watts                            |
 
