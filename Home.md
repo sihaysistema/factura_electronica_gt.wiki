@@ -61,9 +61,42 @@ To install this application, you must have ERPNext up and running. Please note: 
 
 ## 5. Configuration
 
-### 5.1 Units of Measure
+### 5.1 Prerequisites - After installing, but before using our application!
 
+You must at the very least have configured the following items in your instance of ERPNext, for every company that will be using the application:
+**Desk > Accounts > Company > [Your company]**
+#### 5.1.0 NIT (Tax ID)
+We have configured our own tax id field, so it is imperatiuve that you enter it there also. This will be used for the generation of the electronic invoice.
+
+#### 5.1.1 Address
+Enter the complete address in the **Company Info** section.  At the very least, line 1 of the address must have something entered. Also, fill out all the field for territory, such as:
+
+* City/Town
+* County
+* State
+* Country
+* Postal code
+
+In Guatemala, it is customary to enter *Ciudad* if no address will be given on **Address Line 1**
+
+#### 5.1.2 Sales Taxes and Charges Template
+**Desk > Accounts > Sales Taxes and Charges Template > [Your default sales tax and charge template]**
+
+Make sure that it is the *Default* table by checking the **Default** checkbox.
+Click on the arrow at the right of the row where you have the tax set up or where you will set it up, to verify or modify this item.
+
+* Type: **On Net Total**
+* Account Head: **[Fiscal Liability Account]** (Has to be a Liability root type account)
+* Cost Center: Not required, but you may choose your own for budgeting and tracking purposes.
+* Description: Whatever you choose, we like to use: **IVA ventas 12% (por pagar)** or **IVA Por pagar**
+
+> **THE FOLLOWING IS VERY IMPORTANT FOR USERS IN GUATEMALA!**
+
+* Is this Tax Included in Basic Rate?: **Check** **(YES)** (This ensures Sales tax is calculated from the total, not added)
+* Rate: **12%**  (As of this writing, sales tax in Guatemala is 12%, please check recent regulations to ensure adequate accounting)
+#### 5.1.3 Units of Measure
 You must modify all frequently units of measure to have three digit codes, as per INFILE's Units of Measure Catalog: "Catalogo Unidades de Medida". Please see the Wiki Page listing the accepted Units of Measure code.
+We suggest you do this before configuring Items!
 To do this: 
 **Desk > Stock > Tools > Unit of Measure (UOM)**
 
@@ -77,69 +110,136 @@ Select **one** of any of these acceptable three digit codes, without leading or 
 * **UNI**
 
 Save
+AB[Add functionality to update all items 3 digit UOM automatically
+#### 5.1.4 Items
+##### 5.1.4.0 Sales Items
+You must modify all Sales Items, to validate the three-digit code for their UOM, even though you might have already configured it.
+This is because the electronic invoice service provider requires a three digit code, which you edited above, but ERPNext must update each sales item to comply with this.
 
-### 5.2 Series configuration
-You need to add the series given to you by your Electronic Invoice Service provider to the **Sales Invoice** DocType
+To do this: 
+**Desk > Stock > Items**
+
+* Click **Add Filter**
+* Select the **Is Sales Item** field
+* Select **Equals** in the condition field
+* Select **Yes**
+
+Click **Apply**
+Open Each Item  (We suggest you right click on the item and select **Open Link in New Tab**)
+Once the item is open:
+
+> VERY IMPORTANT!
+> If there is an excise tax (aka item or special tax) which applies on a per unit basis
+> The stock unit defined in the Item master is the stock unit for which the item tax will be applied.
+> If you have an item tax of $4.60 per gallon of fuel, then your default stock UOM must be **Gallon**
+> and the Tax rate per UOM must be $4.60
+
+Fetch the Three Digit UOM code
+
+1. Click on the Default **Unit of Measure** field.
+2. Erase the last character of the defined unit, and retype it or re-select it.
+3. This will trigger an automatic script that will pull the new three-digit code you entered above.
+4. Click **Save**
+
+Modify the Item Tax Accordingly:
+
+1. Tax Rate per UOM: **[Enter the amount of tax in company currency per stock unit of this item]**
+2. tax_rate_per_UOM_purchase_account: **Enter the account to which you will expense this tax for a purchase of this item** This must be an expense account in Guatemala's case
+3. tax_rate_per_UOM_selling_account: **Enter the account to which you will credit this tax for a sale of this item** This must be a Liability account in Guatemala's case
+4. Select only one tax category: **Fuel, Good or Service**
+5. Click **Save**
+
+
+#### 5.1.4.1 Purchase Items
+Similar to Sales Items, although you might not be using these for electronic invoicing, it is still imperative that you configure the Item Tax, because it also applies for fiscal accounting.
+Fetch the Three digit UOM code (see above)
+Modify the Item Tax Accordingly (see above)
+
+#### 5.1.5 Suppliers
+**Desk > Buying > Supplier > [Your supplier]**
+
+Make sure the Tax ID field from our application (different than Tax ID default field for ERPNext) is filled with a correct Tax ID.
+> Our software will verify it is a valid Guatemalan Tax Id  when modifying a Supplier manually!
+> If an incorrect Tax ID is entered, a message will pop up declaring: "NIT ingresado no es correcto, si no tiene disponible el NIT escriba C/F"
+> Please enter the correct Tax ID/NIT or C/F
+
+
+AB [] Actualizar campo existente de Tax ID, a campo de facelec.  Realizarlo constantemente.
+A script will be added in the future to run a simple column copy from the Tax ID field named in ERPNext, to the Tax ID field used by our application.
+This script 
+For now the script will be automatically modifying items without validating tax ID.  Otherwise, the script will automatically validate the Tax ID, and any errors will be flagged, shown in a log, or assigned a task to be corrected.
+
+
+#### 5.1.5 Customers
+**Desk > Selling > Customer > [Your customer]**
+
+Make sure the Tax ID field from our application (different than Tax ID default field for ERPNext) is filled with a correct Tax ID.
+> Our software will verify it is a valid Guatemalan Tax Id when modifying a Customer manually!
+> If an incorrect Tax ID is entered, a message will pop up declaring: "NIT ingresado no es correcto, si no tiene disponible el NIT escriba C/F"
+> Please enter the correct Tax ID/NIT or C/F
+
+The billing address set as Prefered Billing Address for the customer, will be used for generating the electronic sales invoice. If no preferred address is set, it will pick the first one.
+If no address is specified, it will issue the invoice with default values:
+NIT: C/F
+Address: N/A
+
+### 5.2 ERPNext Series configuration
+You need to add the series to ERPNext given to you by your Electronic Invoice Service provider to the **Sales Invoice** DocType
 
 **Desk > Setup > Data > Naming Series**
 
 Where it says Select Transaction, select **Sales Invoice**
 
 Follow the rules to enter the series on each separate line, using data furnished by your Electronic Invoice Service Provider, for example:
+Where the  "." indicates the numbering series portion that ERPNext will create, followed by the amount of digits to be utilized or zeroes to the left - number.
+So, if you require a 6 digit number, an invoice with the number 109 will be shown as 000109 with "######". The same invoice with 4 digits will be shown as 0109 using "####"
+> IMPORTANT!  Do not leave a period at the end of any series for our application, make sure it finish ####
 
-FACE63XY.
 
-NDE65XYZ.
+FACE63XY.#########
 
-NCE64XYZ.
+NDE65XYZ.######
+
+NCE64XYZ.#####
 
 Mark the check that says "User must always select".
 
 Click Update
 
-### SKIP 5.3 Configure excise taxes (Pending, SKIP!!)
-For each Item which has an excise tax, you need to enter the amount per UOM, and the account where you wish to record the tax. Taxes for sales items usually go on a Liability account designed for that purpose: "Excise Tax Payable". Taxes for purchase items usually go on an Expense account for that purpose: "Excise Taxes Paid".
-
 ### 5.4 Configure your access credentials, parameters and invoice series for the EIGSP
 
 Go to **Desk > Factura Electronica > Setup > Configuracion Factura Electronica**
 
-**5.4.1** Click on "New"
+Click on "New"
 
-Servicio Factura Electronica: **ACTIVAR**  (Activated)
+#### 5.4.1 Configuration Section (Configuración)
+* Servicio Factura Electronica: **ACTIVAR**  (Activated)
+* Generacion Factura: **MANUAL** or **AUTOMATIC**
+	* MANUAL: User presses a button in a valid Sales Invoice to generate it. 
+	* AUTOMATICO: Electronic invoice is immediately generated upon validating a Sales Invoice in ERPNext. This is useful for POS sales where time is of the essence. We estimate it takes 2 seconds to generate it.
 
-Generacion Factura: **MANUAL**
-*MANUAL: User presses a button in a valid Sales Invoice to generate it. 
-*AUTOMATICO: Electronic invoice is immediately generated upon validating a Sales Invoice in ERPNext. This is useful for POS sales where time is of the essence. We estimate it takes 2 seconds to generate it.
+#### 5.4.2  Datos Proveedor Factura Electronica (Access Credentials Supplied by Company providing service):
+Some of these items can be found in the EIGSP web portal, using the access credentials for that site.
+* Clave: **A 64 character Hexadecimal value, furnished by EIGSP**
+	* Example: **BCA8C5C85D0FE9BC781AE1E2D7502BF62474B131C3D5AC2A237D23E82A2AAC33**
+* URL Web Service: **A webservice address**
+	* Example: **https://www.ingface.net/listener/ingface?wsdl**
+* Usuario:  Username furnished by EIGSP
+* Validador: **false**  (Enter it manually for now, must be false)
+#### 5.4.3 Datos Establecimiento (Business or Venue Details)
+* Codigo Establecimiento: **1** (Option to change will be added in the future), verify the pre-agreed number with your EIGSP
+* Descripcion Otro Impuesto: N/A (Remnants of development, will be removed in future releases)
+* Importe Exento: 0 (Remnants of development, will be removed in future releases)
+* Importe Otros Impuestos: 0 (Remnants of development, will be removed in future releases)
+* ID Dispositivo: **001**  Verify with service provider, will have options for more devices according to POS profiles to enable multiple devices generating invoices.
+* NIT GFACE: 12521337  (Fixed number, the Tax ID of service provider.)
+* Importe Total Exento: 0 (Remnants of development, will be removed in future releases)
+* Afecto al regimen 29-89: YES or NO (Unchecked).  Default: **NO**
+* Regimen ISR: **RET_DEFINITIVA**  Consult with your accountant to chose the proper value.
 
-**5.4.2** Credentials:
-
-Clave: **A 64 character Hexadecimal value, furnished by EIGSP**
-Example: **BCA8C5C85D0FE9BC781AE1E2D7502BF62474B131C3D5AC2A237D23E82A2AAC33**
-
-Usuario:  Username furnished by EIGSP
-
-Validador: **false**
-
-Codigo Establecimiento: **1** (Option to change will be added in the future), verify the pre-agreed number with your EIGSP
-
-Descripcion Otro Impuesto: N/A (Remnants of development, will be removed in future releases)
-
-Importe Exento: 0 (Remnants of development, will be removed in future releases)
-
-Importe Otros Impuestos: 0 (Remnants of development, will be removed in future releases)
-
-ID Dispositivo: **001**  Verify with service provider, will have options for more devices according to POS profiles to enable multiple devices generating invoices.
-
-NIT GFACE: 12521337  (Fixed number, the Tax ID of service provider.)
-
-Importe Total Exento: 0 (Remnants of development, will be removed in future releases)
-
-Afecto al regimen 29-89: YES or NO (Unchecked).  Default: **NO**
-
-Regimen ISR: **RET_DEFINITIVA**  Consult with your accountant to chose the proper value.
-
-**5.4.3** Series configuration
+#### 5.4.3 EIGSP Series configuration
+In this section you must correlate the series furnished by your EIGSP with the series created previously. You must also define a type of document to be
+sent in the electronic transaction. Improper configuration here, will result in the program not working at all or severe errors being generated.
 
 Click on **Add Row** to add a row.
 
@@ -154,9 +254,16 @@ Enter the resolution number furnished by your EIGSP.  Example: **201856780191340
 If no more fields are visible, click on the down ▼ arrow to see the remaining fields in a pop up dialog.
 Enter the resolution date furnished by your EIGSP. Example: **01-10-2017**
 
-Enter the Fiscal Authority's two digit code for this document type: **63**
+Enter the Fiscal Authority's two digit code for this document type: **63**  (Codigo SAT)
 
 Finally, select the Document status: **ACTIVO**. Status can also be **INACTIVO** or inactive.
+
+Repeat for each series you will be generating. 
+Usually, it is
+1 Electronic Invoice series
+1 credit note series
+1 debit note series
+1 document copy (for registering your manually generated invoices) series
 
 
 ## 5. Usage
