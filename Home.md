@@ -266,7 +266,7 @@ Usually, it is
 1 document copy (for registering your manually generated invoices) series
 
 
-## 5. Usage
+## 6. Usage
 
 ### New Sales Invoices
 
@@ -292,8 +292,13 @@ If no public key has been returned, the Electronic Invoice has not been created.
 ### Existing Sales Invoices (prior to installation)
 For pre-submitted or Validated invoices existing in ERPNext when you begin using the service:
 Open each invoice and click on "Generate Electronic Invoice".
+
+
+## 7. Configure Print Format for ERPNext
+Please see the wiki page for [Creating Sales Invoice Print Formats with Jinja](Print-Formats-with-Jinja.md) for a tutorial
+and a couple of sample Jinja formats that you can try on for size.
  
-## 6. Upcoming Features
+## 8. Upcoming Features
 * POS Support: Generate the electronic invoice automatically upon registering a sale form the POS module, and print it immediately. Requires a working internet connection service for proper functioning.
 * Automated selection of three digit codes based on existing UOMs (Bayesian or AI derived selection?)
 * Porting this application other doctypes such as the purchase invoice so that data is properly calculated from a quotation all the way to the final invoice (Purchase and Sales sides), to provide complete data even before an invoice is created in ERPNext.
@@ -301,7 +306,7 @@ Open each invoice and click on "Generate Electronic Invoice".
 * Data format for submitting the Sales and Purchase Book using web based services, manually
 * Data format for submitting these tax declarations directly to the tax authority with proper credentials.
 
-## 7. Supported Electronic Invoice Generation Services
+## 9. Supported Electronic Invoice Generation Services
 * [Infile](https://www.infile.com/app/index.php)
 
 Note: Currently we support only this service provider, but it is not meant as an endorsement of their services. It is simply because it is the first and most readily available service at hand. In the future, we expect to add more Electronic Invoice Generation Service Providers.
