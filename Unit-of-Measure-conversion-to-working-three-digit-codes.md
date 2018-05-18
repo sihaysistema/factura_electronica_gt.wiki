@@ -164,3 +164,79 @@ Please use the following reference to add three-digit codes to your existing or 
 | MM          | Milimetro                           | Milimeters                            |
 | MTL         | Metros Lineales                     | Linear Meters                         |
 | MTR         | Metro                               | Meter                                 |
+| MTS         | Metros                              | Meters                                |
+| MVA         | Mega Voltios Amperios               | Mega Volt Amps                        |
+| MW          | Megawatts                           | Megawatts                             |
+| MWH         | Megawatt-hora                       | Megawatt-hour                         |
+| N/A         | No Applica                          | Not Applicable                        |
+| OCT         | Octavo                              | Eigth                                 |
+| ONZ         | Onza                                | Ounce                                 |
+| OZ          | Onza                                | Ounce                                 |
+| P2          | Pie Cuadrado                        | Square Foot                           |
+| PAN         | Patch Panel                         | Patch Panel                           |
+| PAQ         | Paquete                             | Package                               |
+| PAR         | Pares                               | Pairs                                 |
+| PCK         | Pack                                | Pack                                  |
+| PET         | PET                                 | PET                                   |
+| PIE         | Pies                                | Feet                                  |
+| PIP         | Pipeta                              | Pipette                               |
+| PLA         | Planchas                            | Sheet                                 |
+| PLC         | Placa                               | Plate                                 |
+| PLG         | Pliego                              | Sheet                                 |
+| PLT         | Plato                               | Plate                                 |
+| PMO         | Pomo                                | Jar                                   |
+| POR         | Porción                             | Portion                               |
+| PAQ         | Paquete                             | Package                               |
+| PR          | Par                                 | Pair                                  |
+| PRD         | Periodo                             | Period                                |
+| PRO         | Procesador                          | Processor                             |
+| PRU         | Prueba                              | Test                                  |
+| PUL         | Pulgadas                            | Inches                                |
+| PZA         | Pieza                               | Piece                                 |
+| QIT         | Quintal                             | Hundredweight                         |
+| QNL         | Quintal                             | Hundredweight                         |
+| QQ          | Quintal                             | Hundredweight                         |
+| QQS         | Quintales                           | Hundredweights                        |
+| QT          | Cuarto de Galon                     | Quart                                 |
+| R87         | R87                                 | R87                                   |
+| RAC         | Racimos                             | Bunches or Racemes                    |
+| REP         | Repuesto                            | Spare part                            |
+| RES         | Resmas                              | Reams                                 |
+| RL          | Rollo                               | Roll                                  |
+| RLL         | Rollo                               | Roll                                  |
+| RLS         | Rollos                              | Rolls                                 |
+| RM          | Resma                               | Ream                                  |
+| SAC         | Saco                                | Sack                                  |
+| SBR         | Sobre                               | Envelope, Sachet or Packet            |
+| SCO         | Saco                                | Sack                                  |
+| SEM         | Lite                                | Lite                                  |*
+| SER         | Servicio                            | Service                               |
+| SET         | Juego                               | Set                                   |
+| SOB         | Sobre                               | Envelope, Sachet or Packet            |
+| ST          | Unidades                            | Units                                 |
+| SWI         | Switch                              | Switch                                |
+| SX          | Saco                                | Sack                                  |
+| TAM         | Tambor                              | Drum                                  |
+| TAR         | Tarea                               | Tarea (Land area unit)                |
+| TE          | Toneladas Españolas                 | Spanish tonnes                        |
+| TEC         | Teclado                             | Keyboard                              |
+| THS         | Miles                               | Thousands                             |
+| TIR         | Tira                                | Strip                                 |
+| TM          | Toneladas Metricas                  | Metric Tonnes                         |
+| TND         | Tonelada                            | Ton                                   |
+| TNL         | Tonel                               | Barrel                                |
+| TON         | Tonelada                            | Ton                                   |
+| TPK         | CTWO Pack                           | CTWO Pack                             |
+| TSA         | Tiesa                               | Stiff                                 |*
+| TUB         | Tubo                                | Pipe or Tube                          |
+| UN          | Unidad                              | Unit                                  |
+| UND         | Unidad                              | Unit                                  |
+| UNI         | Unidad                              | Unit                                  |
+| UP          | Up                                  | Up                                    |
+| UPS         | Ups                                 | Ups                                   |
+| USB         | USB                                 | USB                                   |
+| VAS         | Vaso                                | Glass or Vessel                       |
+| VEH         | Vehiculo                            | Vehicle                               |
+| YD          | Yarda                               | Yard                                  |
+| YD2         | Yarda Cuadrada                      | Square Yard                           |
+| YDS         | Yardas                              | Yardas                                |
