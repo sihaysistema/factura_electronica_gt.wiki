@@ -45,6 +45,9 @@ To install this application, you must have ERPNext up and running. Please note: 
 
 `bench install-app factura_electronica`
 
+Make sure the fields are properly imported into the site with:
+
+`bench migrate`
 ### 4.6 Install the application - Part 2
 
 **4.6.1** On the web browser, start a session on erpnext (login to erpnext)
