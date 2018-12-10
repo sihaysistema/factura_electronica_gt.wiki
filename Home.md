@@ -69,7 +69,7 @@ Make sure the fields are properly imported into the site with:
 You must at the very least have configured the following items in your instance of ERPNext, for every company that will be using the application:
 **Desk > Accounts > Company > [Your company]**
 #### 5.1.0 NIT (Tax ID)
-We have configured our own tax id field, so it is imperatiuve that you enter it there also. This will be used for the generation of the electronic invoice.
+We have configured our own tax id field, so it is imperative that you enter it there also. This will be used for the generation of the electronic invoice.
 
 #### 5.1.1 Address
 Enter the complete address in the **Company Info** section.  At the very least, line 1 of the address must have something entered. Also, fill out all the field for territory, such as:
