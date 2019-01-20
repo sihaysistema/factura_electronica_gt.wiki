@@ -8,17 +8,19 @@ This application is designed to allow the creation of signed electronic invoices
 * Minimal dialog generation: Only serious errors will generate dialogs.
 * Simple error management: You either generate the electronic invoice or you don't. Errors in dialog will point you in the right direction for fast resolution.
 * Separate Application Icon on the Desk (can hide it if desired)
-* Single configuration pane
+* Stores several configurations, only one configuration allowed to be active.
 * Keeps individual transaction data for each invoice generated (for auditing and verification purposes)
-* Allows you to match EIGSP DocTypes with your ERPNext DocTypes based on the Naming Series prefix through a dropdown menu. 
-* Allows you to enter the required three digit alphanumeric UOM codes required by the EIGSP and tax authority, directly on the Unit of Measure
+* Allows you to match EIGSP DocTypes with your ERPNext DocTypes based on the Naming Series prefix through a dropdown menu. The application will rename the Invoice upon obtaining the officially generated number, and it will uodate all transactions referring to it: (Stock Entry, GL Entry, etc.)
+* Allows you to enter the required three digit alphanumeric UOM codes required by the EIGSP and tax authority, directly on the Unit of Measure DocType.  It loads it automatically when creating an Item.
+* Given the problem of ERP software of providing a precise rounding amount, a field was added to Purchas eand Sales Invoice Items where the user enters the Invoice amount resulting from quantity x rate.  This triggers the goalSeek js library to iterate through 10,000 options of decimals for the quantity, without altering the rate, so that the amount is properly estimated to the amount printed on the physical invoice being entered.  Please see the Wiki “Item amount back calculation” for details.
 ## Extra features
 These features were added because it is a requirement for each electronic invoice to notify if any excise taxes are present.
 * Configure excise taxes on a per item basis (Tax per Unit of Measure)
 * Specify the account on which the excise tax for a Sales Invoice or a Purchase Invoice will be tallied.
 * Automatically estimate and account for the correct taxes when items with excise taxes are present on the Sales or Purchase Invoices 
 * Automatically sets the pre-configured account for recording excise taxes for Sales and Purchase invoices.
-* Given the compliance need for excise taxes such as fuel, tobacco, alcohol, cement, and others, each Item now has three checkboxes to specify if item is fuel, a good or a service. This division allows local accountants to generate a purchase book (Libro de Compras) in the format specified by the local tax authority (SAT), by using these selectors to categorize individual items in the Sales Invoice, adding each category properly, estimating their sales tax, net of excise tax properly, and then simply showing these totals in a Sales Invoice report with the proper fields (columns) chosen.
+* Given the compliance needed for excise taxes such as fuel, tobacco, alcohol, cement, and others, each Item now has three checkboxes to specify if item is fuel, a good or a service. This division allows local accountants to generate a purchase book (Libro de Compras) in the format specified by the local tax authority (SAT), by using these selectors to categorize individual items in the Sales Invoice, adding each category properly, estimating their sales tax, net of excise tax properly, and then simply showing these totals in a Sales Invoice report with the proper fields (columns) chosen. Please see our Wiki page on configuring this report.
+Future versions: Will have a Libro de Compras / Libro de Ventas pre-configured for ease of use. Planned for v2.3.0
 ## 3. Requirements
 An account with monthly service with any of the EIGSP companies is required for this application to work. Such a service costs approximately $40 a month as of 2017.
 
