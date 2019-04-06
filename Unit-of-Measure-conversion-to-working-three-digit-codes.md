@@ -3,7 +3,7 @@ There are two ways to approach this.  You can either skip the video below and go
 and when you are bored enough, come back to watch George Carlin's stuff video.  Or you can watch it right now and enjoy dealing
 with the **Stuff** below involving measuring **Stuff**.  As trivial as this whole thing is, it is crucial for managing your business.
 
-[George Carlin's Comic Relieft: "Stuff"](https://www.youtube.com/watch?v=MvgN5gCuLac)
+[George Carlin's Comic Relief: "Stuff"](https://www.youtube.com/watch?v=MvgN5gCuLac)
 
 ## Unit of Measure Catalog - Catalogo Unidades de Medida
 
