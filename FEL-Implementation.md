@@ -9,4 +9,4 @@ We obtain a signature from the Tax Authority
 We obtain an additional signature from the generating entity
 
 TODO:
-Verify if signature is twice engaged.
+Verify if signature is intertwined. I.E. SAT Signs firs,t then INFILE signs using SAT data.
