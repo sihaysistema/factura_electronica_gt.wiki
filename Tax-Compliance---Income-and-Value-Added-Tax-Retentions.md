@@ -23,4 +23,4 @@ The goal of these features, framed within our Electronic Invoice custom ERPNext 
 
 ## Income Tax Retentions
 
-
+Income tax retentions must be made depending on the tax regime of your entity or company, and the amount of the invoice. A supplier or customer's registered country of operations has bearing on wether the retention is in effect or not.
