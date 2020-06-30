@@ -23,4 +23,5 @@ The goal of these features, framed within our Electronic Invoice custom ERPNext 
 
 ## Income Tax Retentions
 
-Income tax retentions must be made depending on the tax regime of your entity or company, and the amount of the invoice. A supplier or customer's registered country of operations has bearing on wether the retention is in effect or not.
+Income tax retentions must be made depending on the tax regime of your entity or company, and the amount of the invoice. A supplier or customer's registered country of operations has bearing on whether the retention is in effect or not. 
+ERPNext already has Tax Categories, Tax Withholding and Income Tax Slabs, and despite their excellent functionality, the way retentions are managed in Guatemala, involves managing the Invoice as is, and creating a (Custom) Tax Retention doctype, linked to Journal entry for payment. A user can generate a sales invoice and if the values and customer regime require it, an Income Tax retention doctype will be generated. When processing payment, only a Journal Entry will be acceptable, as you are covering the invoice with a combination value of cash + retention value against the value of the invoice.
