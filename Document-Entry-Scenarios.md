@@ -7,6 +7,9 @@ Several accounting documents exist in Guatemala, and each has a specific and par
 ## Scenario #1: Invoice for Goods Purchased
 In this scenario, our Company buys a pound of coffee for Q22.  The supplier is a default supplier, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
 Doctype Requirements:
+1. **Company**:
+1.1 **Address**:  Company address must at least have the country and Establishment ID Number (a specific number used for electronic invoicing and tax purposes, chosen by company managers). This address is the official fiscal address to be displayed in invoices.
+1.2 **Tax Witholding Ranges Table**: Specify the tax withholding ranges for Income Tax Payable (ISR Por pagar), Income Tax Receivable (ISR Por cobrar), VAT Payable
 1. **Account**: Create a Chargeable account destined to keep track VAT Payable amount (Credito Fiscal)
 2. **Purchase Taxes & Charges Table**: Create a Template with the following field values:
 Title: "IVA 12% Guatemala"
@@ -24,4 +27,7 @@ Purchase Taxes and Charges Table:
 "Cost Center": ((Not required, but specify any cost center you wish))
 "Rate": 12.00
 }
-3.
+3. **Supplier**:  A properly configured supplier, which must have
+3.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
+3.2 **Address**:  At the very least, the Country for supplier must be specified, along with other required fields.
+4. **Item**:
