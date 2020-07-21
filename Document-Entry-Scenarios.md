@@ -76,7 +76,30 @@ Doctype Requirements (Purchase Invoice):
 3.1 **Name**: A proper name for the item being purchased.
 3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
 3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
-3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
+3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
+3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
+
+
+## Scenario #3: Receipt or Proof of Payment
+
+In this scenario, our Company donates to an entity such as an association, foundation or other non-profit. The donation is for Q5,000. The entity's address is the same as invoiced company's country, which means a purchase invoice will be created, but no VAT will be registered.
+
+Doctype Requirements (Purchase Invoice):
+
+1. **Purchase Taxes & Charges Table**: 
+
+
+
+
+
+2. **Supplier**:  A properly configured supplier, which must have
+2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
+2.2 **Address**:  At the very least, the Country for supplier must be specified, along with other required fields.
+3. **Item**: An item with at least these fields and corresponding values:
+3.1 **Name**: A proper name for the donation.
+3.2 **Maintain Stock**: 0 (Given that this scenario is a donation, no need to track stock. Does not affect tax calculations in our reports)
+3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI". Even though it will not appear in the Purchase and Sales Ledger Tax Declaration Report, it is required for proper functionality of our software.
+3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
 ## Scenario #6: Invoice for Services Rendered locally
