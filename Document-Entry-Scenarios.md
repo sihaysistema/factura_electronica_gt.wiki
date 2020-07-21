@@ -4,13 +4,21 @@
 
 Several accounting documents exist in Guatemala, and each has a specific and particular manner for which taxes need to be declared and accounted for.  In particular, the Sales Tax or VAT (IVA) accounting will have specific scenarios depending on the Tax Category of the Supplier, our entity (Company), for export purposes , and even on a per item basis.  This wiki page aims to clarify specific example of each scenario to help the user account and declare taxes properly.
 
+## Initial configuration
+Before we can move to scenarios, it is advisable to configure all the fields that will come in handy for managing our reports properly.
+
+1. **Company**: Once you have a production ERPNext server, company will have been created. It is assumed you have already configured default accounts for stock, payable and receivable, etc.
+1.1 **Address**:  Company address must at least have the country and Establishment ID Number (a specific number used for electronic invoicing and tax purposes, chosen by company managers). This address is the official fiscal address to be displayed in invoices.
+1.2 **Tax Witholding Ranges Table**: Specify the tax withholding ranges for Income Tax Payable (ISR Por pagar), Income Tax Receivable (ISR Por cobrar), VAT Payable (IVA por Pagar), VAT Receivable (IVA por Cobrar), Income Tax Rate, Sales Tax Rate.  Also specify the lower and upper amounts for income tax calculations with the applicable rates in the child table for [issue 173](https://github.com/sihaysistema/factura_electronica_gt/issues/173)
+
+1. **Account**: Create a Chargeable account destined to keep track VAT Payable amount (Credito Fiscal)
+
+
+
 ## Scenario #1: Invoice for Goods Purchased
 In this scenario, our Company buys a pound of coffee for Q22.  The supplier is a default supplier, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
 Doctype Requirements:
-1. **Company**:
-1.1 **Address**:  Company address must at least have the country and Establishment ID Number (a specific number used for electronic invoicing and tax purposes, chosen by company managers). This address is the official fiscal address to be displayed in invoices.
-1.2 **Tax Witholding Ranges Table**: Specify the tax withholding ranges for Income Tax Payable (ISR Por pagar), Income Tax Receivable (ISR Por cobrar), VAT Payable
-1. **Account**: Create a Chargeable account destined to keep track VAT Payable amount (Credito Fiscal)
+
 2. **Purchase Taxes & Charges Table**: Create a Template with the following field values:
 Title: "IVA 12% Guatemala"
 Default: 1
