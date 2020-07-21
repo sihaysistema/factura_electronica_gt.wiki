@@ -11,8 +11,8 @@ Before we can move to scenarios, it is advisable to configure all the fields tha
 1.1 **Address**:  Company address must at least have the country and Establishment ID Number (a specific number used for electronic invoicing and tax purposes, chosen by company managers). This address is the official fiscal address to be displayed in invoices.
 1.2 **Tax Witholding Ranges Table**: Specify the tax withholding ranges for Income Tax Payable (ISR Por pagar), Income Tax Receivable (ISR Por cobrar), VAT Payable (IVA por Pagar), VAT Receivable (IVA por Cobrar), Income Tax Rate, Sales Tax Rate.  Also specify the lower and upper amounts for income tax calculations with the applicable rates in the child table for [issue 173](https://github.com/sihaysistema/factura_electronica_gt/issues/173)
 2. **Account**: Create a Chargeable account destined to keep track VAT Payable amount
-2. **Account**: Create a Chargeable account destined to keep track VAT Receivable amount (Credito Fiscal)
-3. **Purchase Taxes & Charges Table**: Make sure create a Template with the following field values:
+3. **Account**: Create a Chargeable account destined to keep track VAT Receivable amount (Credito Fiscal)
+4. **Purchase Taxes & Charges Table**: Make sure create a Template with the following field values:
 Title: "IVA 12% Compras Guatemala"
 Default: 1
 Default when excise taxes present: 1
@@ -28,7 +28,7 @@ Purchase Taxes and Charges Table:
 "Cost Center": ((Not required, but specify any cost center you wish))
 "Rate": 12.00
 }
-4. **Sales Taxes & Charges Table**: Make sure create a Template with the following field values:
+5. **Sales Taxes & Charges Table**: Make sure create a Template with the following field values:
 Title: "IVA 12% Ventas Guatemala"
 Default: 1
 Default when excise taxes present: 1
@@ -48,7 +48,8 @@ Sales Taxes and Charges Table:
 ## Scenario #1: Invoice for Goods Purchased
 
 In this scenario, our Company buys a pound of coffee for Q22. The supplier country is the same as invoiced company's country, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
-Doctype Requirements:
+
+Doctype Requirements (Purchase Invoice):
 
 1. **Purchase Taxes & Charges Table**: The default template will be selected for you.
 2. **Supplier**:  A properly configured supplier, which must have
@@ -65,7 +66,7 @@ Doctype Requirements:
 
 In this scenario, our Company buys a month of professional services for Q5,000. The supplier country is the same as invoiced company's country, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
 
-Doctype Requirements:
+Doctype Requirements (Purchase Invoice):
 
 1. **Purchase Taxes & Charges Table**: The default template will be selected for you.
 2. **Supplier**:  A properly configured supplier, which must have
@@ -78,16 +79,33 @@ Doctype Requirements:
 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
-## Scenario #xxxx: Invoice for Services Rendered
+## Scenario #xxxx: Invoice for Services Rendered locally
 
-In this scenario, our Company buys a month of professional services for Q5,000. The supplier country is the same as invoiced company's country, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
+In this scenario, our Company sells a month of professional services for Q5,000. The customer country is the same as invoicing company's country, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
 
-Doctype Requirements:
+Doctype Requirements (Sales Invoice):
 
-1. **Purchase Taxes & Charges Table**: The default template will be selected for you.
-2. **Supplier**:  A properly configured supplier, which must have
-2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
-2.2 **Address**:  At the very least, the Country for supplier must be specified, along with other required fields.
+1. **Sales Taxes & Charges Table**: The default template will be selected for you.
+2. **Customer**:  A properly configured customer, which must have
+2.1 **Tax ID** & **NIT Cliente**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
+2.2 **Address**:  At the very least, the Country for customer must be specified, along with other required fields.
+3. **Item**: An item with at least these fields and corresponding values:
+3.1 **Name**: A proper name for the item being purchased.
+3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
+3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
+3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
+3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
+
+## Scenario #xxxx: Invoice for Services Rendered locally
+
+In this scenario, our Company sells a month of professional services for Q5,000. The customer country is the same as invoicing company's country, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
+
+Doctype Requirements (Sales Invoice):
+
+1. **Sales Taxes & Charges Table**: The default template will be selected for you.
+2. **Customer**:  A properly configured customer, which must have
+2.1 **Tax ID** & **NIT Cliente**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
+2.2 **Address**:  At the very least, the Country for customer must be specified, along with other required fields.
 3. **Item**: An item with at least these fields and corresponding values:
 3.1 **Name**: A proper name for the item being purchased.
 3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
