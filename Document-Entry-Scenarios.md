@@ -41,3 +41,5 @@ Purchase Taxes and Charges Table:
 4.1 **Name**: A proper name for the item being purchased.
 4.2 **Maintain Stock**: 1   (Any physical item must have stock tracking enabled for correct accounting. Does not affect tax calculations in our reports)
 4.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
+4.4 **Is Good**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
+4.5 **Other Excise Taxes Fields**:  This should be read in our specific Excise Taxes configuration article.
