@@ -79,7 +79,7 @@ Doctype Requirements (Purchase Invoice):
 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
-## Scenario #xxxx: Invoice for Services Rendered locally
+## Scenario #6: Invoice for Services Rendered locally
 
 In this scenario, our Company sells a month of professional services for Q5,000. The customer country is the same as invoicing company's country, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
 
@@ -96,9 +96,9 @@ Doctype Requirements (Sales Invoice):
 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
-## Scenario #xxxx: Invoice for Services Rendered locally
+## Scenario #7: Invoice for Services Rendered to an International Customer
 
-In this scenario, our Company sells a month of professional services for Q5,000. The customer country is the same as invoicing company's country, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
+In this scenario, our Company sells a month of professional services for $10,000. The customer country is different invoicing company's country, which means the invoice will be NOT be affected for VAT. Value added tax rate is 12% included in price.
 
 Doctype Requirements (Sales Invoice):
 
