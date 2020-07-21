@@ -10,16 +10,15 @@ Before we can move to scenarios, it is advisable to configure all the fields tha
 1. **Company**: Once you have a production ERPNext server, company will have been created. It is assumed you have already configured default accounts for stock, payable and receivable, etc.
 1.1 **Address**:  Company address must at least have the country and Establishment ID Number (a specific number used for electronic invoicing and tax purposes, chosen by company managers). This address is the official fiscal address to be displayed in invoices.
 1.2 **Tax Witholding Ranges Table**: Specify the tax withholding ranges for Income Tax Payable (ISR Por pagar), Income Tax Receivable (ISR Por cobrar), VAT Payable (IVA por Pagar), VAT Receivable (IVA por Cobrar), Income Tax Rate, Sales Tax Rate.  Also specify the lower and upper amounts for income tax calculations with the applicable rates in the child table for [issue 173](https://github.com/sihaysistema/factura_electronica_gt/issues/173)
-
-1. **Account**: Create a Chargeable account destined to keep track VAT Payable amount (Credito Fiscal)
-
+2. **Account**: Create a Chargeable account destined to keep track VAT Payable amount (Credito Fiscal)
 
 
 ## Scenario #1: Invoice for Goods Purchased
-In this scenario, our Company buys a pound of coffee for Q22.  The supplier is a default supplier, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
+
+In this scenario, our Company buys a pound of coffee for Q22. The supplier is a default supplier, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
 Doctype Requirements:
 
-2. **Purchase Taxes & Charges Table**: Create a Template with the following field values:
+2. **Purchase Taxes & Charges Table**: Make sure create a Template with the following field values:
 Title: "IVA 12% Guatemala"
 Default: 1
 Default when excise taxes present: 1
@@ -38,4 +37,7 @@ Purchase Taxes and Charges Table:
 3. **Supplier**:  A properly configured supplier, which must have
 3.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
 3.2 **Address**:  At the very least, the Country for supplier must be specified, along with other required fields.
-4. **Item**:
+4. **Item**: An item with at least these fields and corresponding values:
+4.1 **Name**: A proper name for the item being purchased.
+4.2 **Maintain Stock**: 1   (Any physical item must have stock tracking enabled for correct accounting. Does not affect tax calculations in our reports)
+4.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our app requirements. Example: "Unit" = "UNI"
