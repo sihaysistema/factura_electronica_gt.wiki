@@ -86,21 +86,34 @@ In this scenario, our Company donates to an entity such as an association, found
 
 Doctype Requirements (Purchase Invoice):
 
-1. **Purchase Taxes & Charges Table**: 
-
-
-
-
-
-2. **Supplier**:  A properly configured supplier, which must have
+1. **Purchase Taxes & Charges Table**: You MUST select the correct template when creating a Receipt or Proof of payment (Comprobante)
+**Purchase Taxes & Charges Table**: Make sure create a Template with the following field values:
+Title: "IVA 12% Compras Guatemala"
+Default: 0
+Default when excise taxes present: 0
+Is Exempt?: False
+Purchase Taxes and Charges Table: 
+{
+"Consider Tax or Charge for": Total
+"Add or Deduct": Add
+"Type": Actual
+"Is this Tax included in Basic Rate?": 0
+"Account Head": ((The VAT Payable account created above))
+"Description":  ((Automatic loading or whatever you desire))
+"Cost Center": ((Not required, but specify any cost center you wish))
+"Amount": 0.00
+}
+2. **Supplier**:  A properly configured supplier, which must have:
 2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
-2.2 **Address**:  At the very least, the Country for supplier must be specified, along with other required fields.
+2.2 **Address**:  At the very least, the Country for Supplier must be specified, along with other required fields.
 3. **Item**: An item with at least these fields and corresponding values:
-3.1 **Name**: A proper name for the donation.
+3.1 **Name**: A proper name for the donation item.
 3.2 **Maintain Stock**: 0 (Given that this scenario is a donation, no need to track stock. Does not affect tax calculations in our reports)
 3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI". Even though it will not appear in the Purchase and Sales Ledger Tax Declaration Report, it is required for proper functionality of our software.
 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
+
+
 
 ## Scenario #6: Invoice for Services Rendered locally
 
