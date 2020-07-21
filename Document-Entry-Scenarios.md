@@ -102,7 +102,7 @@ In this scenario, our Company sells a month of professional services for $10,000
 
 Doctype Requirements (Sales Invoice):
 
-1. **Sales Taxes & Charges Table**: The default template will be selected for you.
+1. **Sales Taxes & Charges Table**: User MUST select the correct Sales Taxes & Charges Template
 2. **Customer**:  A properly configured customer, which must have
 2.1 **Tax ID** & **NIT Cliente**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
 2.2 **Address**:  At the very least, the Country for customer must be specified, along with other required fields.
@@ -112,3 +112,6 @@ Doctype Requirements (Sales Invoice):
 3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
+
+Expected appearance in VAT declaration report
+An invoice of this kind will 
