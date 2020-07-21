@@ -45,7 +45,7 @@ Sales Taxes and Charges Table:
 "Rate": 12.00
 }
 
-## Scenario #1: Invoice for Goods Purchased
+## Scenario #1: Invoice for Goods Purchased locally
 
 In this scenario, our Company buys a pound of coffee for Q22. The supplier country is the same as invoiced company's country, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
 
@@ -62,7 +62,7 @@ Doctype Requirements (Purchase Invoice):
 3.4 **Is Good**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
-## Scenario #2: Invoice for Services Purchased
+## Scenario #2: Invoice for Services Purchased locally
 
 In this scenario, our Company buys a month of professional services for Q5,000. The supplier country is the same as invoiced company's country, which means the invoice will be affected for VAT. Value added tax rate is 12% included in price.
 
