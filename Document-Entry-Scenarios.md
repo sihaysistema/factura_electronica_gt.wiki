@@ -111,8 +111,29 @@ Doctype Requirements (Sales Invoice):
 3.1 **Name**: A proper name for the item being purchased.
 3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
 3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
-3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
+3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Services" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
-Expected appearance in VAT declaration report
-An invoice of this kind will 
+Expected appearance in VAT declaration report for scenario 7 will show up as either goods or services
+An invoice of this kind will show the total amount as services exported.  No VAT will be shown.
+
+## Scenario #8: Invoice for Items Shipped to an International Customer
+
+In this scenario, our Company sells a box of 12 bags of coffee $60. The customer country is different invoicing company's country, which means the invoice will be NOT be affected for VAT. Value added tax rate is 12% included in price.
+
+Doctype Requirements (Sales Invoice):
+
+1. **Sales Taxes & Charges Table**: User MUST select the correct Sales Taxes & Charges Template.
+2. **Customer**: A properly configured customer, which must have
+2.1 **Tax ID** & **NIT Cliente**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
+2.2 **Address**: At the very least, the Country for customer must be specified, along with other required fields.
+2.3 **Contact**: Since this is an international transaction, our customer's contact information will inevitably be stored, for our purposes we require at least one contact specified as primary and one Valid Identification with D Prefix and ID Number correctly entered. This will be used in the tax declaration. If the field Primary Contact has  not been selected, then any contact with at least one row with combination ID Prefix and ID Number will be fetched for the declaration.
+3. **Item**: An item for the coffee box with at least these fields and corresponding values:
+3.1 **Name**: A proper name for the item being sold.
+3.2 **Maintain Stock**: 1 (Given that this scenario is an item we track stock. Does not affect tax calculations in our reports)
+3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
+3.4 **Is Good**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
+3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
+
+Expected appearance in VAT declaration report for scenario 7 will show up as either goods or services
+An invoice of this kind will show the total amount as services exported.  No VAT will be shown.
