@@ -106,6 +106,7 @@ Doctype Requirements (Sales Invoice):
 2. **Customer**:  A properly configured customer, which must have
 2.1 **Tax ID** & **NIT Cliente**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
 2.2 **Address**:  At the very least, the Country for customer must be specified, along with other required fields.
+2.3 **Contact**: Since this is an international transaction, our customer's contact information will inevitably be stored, for our purposes we require the Identificacion Type and Number to be used in the tax declaration. No international sale of goods and services can happen without at least one identification specified for any contact. Ideally the primary contact.
 3. **Item**: An item with at least these fields and corresponding values:
 3.1 **Name**: A proper name for the item being purchased.
 3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
