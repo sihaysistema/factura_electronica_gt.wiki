@@ -40,4 +40,4 @@ Purchase Taxes and Charges Table:
 4. **Item**: An item with at least these fields and corresponding values:
 4.1 **Name**: A proper name for the item being purchased.
 4.2 **Maintain Stock**: 1   (Any physical item must have stock tracking enabled for correct accounting. Does not affect tax calculations in our reports)
-4.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our app requirements. Example: "Unit" = "UNI"
+4.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
