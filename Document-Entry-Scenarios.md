@@ -135,5 +135,5 @@ Doctype Requirements (Sales Invoice):
 3.4 **Is Good**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
-Expected appearance in VAT declaration report for scenario 7 will show up as either goods or services
-An invoice of this kind will show the total amount as services exported.  No VAT will be shown.
+
+An invoice of this kind will show the total amount as goods exported in the report.  No VAT will be shown.
