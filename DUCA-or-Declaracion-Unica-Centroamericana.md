@@ -1,8 +1,25 @@
 DUCA or Declaración Unica Centroamericana para el Comercio Intrarregional y el Tránsito Terrestre
+* [Declaración Única Centroamericana (DUCA)](https://portal.sat.gob.gt/portal/declaracion-unica-centroamericana-duca/)
 
+## Introduction
+According to resolution # 409-2018 of the Council of Ministers of Economic Integration, starting on april 1, 2019, the DUCA format will be implemented.
 
+This format completely replaces the following previous formats:
+* Unique Customs Format for Central America (Formulario Aduanero Único Centroamericano aka "FAUCA")
+* Unique Declaration of Goods for International Customs Terrestrial Transit
+(Declaración Única de Mercancías para el Tránsito Aduanero Internacional terrestre aka "DUT")
+* Goods Declaration (Declaración de Mercancías aka "DUA-GT")
+
+## Future
+*  Connect to the ["Customs without paperwork"](https://portal.sat.gob.gt/portal/aduana-sin-papeles/) functionality in Guatemala
 
 
 ## Obsolete
 
-[Submission of Goods Declaration (DUA/ AUCA/DUT) for the process of risk analysis](https://portal.sat.gob.gt/portal/requirements-for-customs-procedures/submission-of-goods-declaration-dua-auca-dut-for-the-process-of-risk-analysis/)
+* [Submission of Goods Declaration (DUA/ AUCA/DUT) for the process of risk analysis](https://portal.sat.gob.gt/portal/requirements-for-customs-procedures/submission-of-goods-declaration-dua-auca-dut-for-the-process-of-risk-analysis/)
+* []()
+* []()
+* []()
+* []()
+* []()
+* []()
