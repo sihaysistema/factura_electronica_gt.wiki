@@ -15,6 +15,9 @@ This format completely replaces the following previous formats:
 *  Connect to the ["Customs without paperwork"](https://portal.sat.gob.gt/portal/aduana-sin-papeles/) functionality in Guatemala
 
 
+## Guatemalan Customs Requirements
+* [Requirements page - spanish](https://portal.sat.gob.gt/portal/requisitos-de-aduanas/#1542209620324-5bd6722c-fbd7)
+
 ## Obsolete
 
 * [Submission of Goods Declaration (DUA/ AUCA/DUT) for the process of risk analysis](https://portal.sat.gob.gt/portal/requirements-for-customs-procedures/submission-of-goods-declaration-dua-auca-dut-for-the-process-of-risk-analysis/)
