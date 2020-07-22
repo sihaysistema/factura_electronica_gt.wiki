@@ -71,15 +71,14 @@ Doctype Requirements (Purchase Invoice):
 
 1. **Purchase Taxes & Charges Table**: The default template will be selected for you.
 2. **Supplier**:  A properly configured supplier, which must have
-2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
-2.2 **Address**:  At the very least, the Country for supplier must be specified, along with other required fields.
+* 2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
+* 2.2 **Address**:  At the very least, the Country for supplier must be specified, along with other required fields.
 3. **Item**: An item with at least these fields and corresponding values:
-3.1 **Name**: A proper name for the item being purchased.
-3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
-3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
-3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
-3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
-
+* 3.1 **Name**: A proper name for the item being purchased.
+* 3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
+* 3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
+* 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
+* 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
 ## Scenario #3: Receipt or Proof of Payment
 
@@ -106,14 +105,14 @@ Purchase Taxes and Charges Table:
 "Amount": 0.00
 }
 2. **Supplier**:  A properly configured supplier, which must have:
-2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
-2.2 **Address**:  At the very least, the Country for Supplier must be specified, along with other required fields.
+* 2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
+* 2.2 **Address**:  At the very least, the Country for Supplier must be specified, along with other required fields.
 3. **Item**: An item with at least these fields and corresponding values:
-3.1 **Name**: A proper name for the donation item.
-3.2 **Maintain Stock**: 0 (Given that this scenario is a donation, no need to track stock. Does not affect tax calculations in our reports)
-3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI". Even though it will not appear in the Purchase and Sales Ledger Tax Declaration Report, it is required for proper functionality of our software.
-3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
-3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
+* 3.1 **Name**: A proper name for the donation item.
+* 3.2 **Maintain Stock**: 0 (Given that this scenario is a donation, no need to track stock. Does not affect tax calculations in our reports)
+* 3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI". Even though it will not appear in the Purchase and Sales Ledger Tax Declaration Report, it is required for proper functionality of our software.
+* 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
+* 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
 ## Scenario #4: Special Invoice for Services Purchased locally
 
@@ -125,16 +124,15 @@ Doctype Requirements (Purchase Invoice):
 
 1. **Purchase Taxes & Charges Table**: The default template will be selected for you.
 2. **Supplier**:  A properly configured supplier, which must have
-2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer), because the Supplier is not registered with tax authorities.
-2.2 **Address**: At the very least, the Country for supplier must be specified, along with other required fields.
-2.3 **Contact**: The supplier must have a national ID indicated in our custom field in contact. This is required by Guatemala's Tax Authority for Special Invoices.
+* 2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer), because the Supplier is not registered with tax authorities.
+* 2.2 **Address**: At the very least, the Country for supplier must be specified, along with other required fields.
+* 2.3 **Contact**: The supplier must have a national ID indicated in our custom field in contact. This is required by Guatemala's Tax Authority for Special Invoices.
 3. **Item**: An item with at least these fields and corresponding values:
-3.1 **Name**: A proper name for the item being purchased.
-3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
-3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
-3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
-3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
-
+* 3.1 **Name**: A proper name for the item being purchased.
+* 3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
+* 3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
+* 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
+* 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
 
 ## Scenario #6: Invoice for Services Rendered locally
@@ -145,14 +143,14 @@ Doctype Requirements (Sales Invoice):
 
 1. **Sales Taxes & Charges Table**: The default template will be selected for you.
 2. **Customer**:  A properly configured customer, which must have
-2.1 **Tax ID** & **NIT Cliente**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
-2.2 **Address**:  At the very least, the Country for customer must be specified, along with other required fields.
+* 2.1 **Tax ID** & **NIT Cliente**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
+* 2.2 **Address**:  At the very least, the Country for customer must be specified, along with other required fields.
 3. **Item**: An item with at least these fields and corresponding values:
-3.1 **Name**: A proper name for the item being purchased.
-3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
-3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
-3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
-3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
+* 3.1 **Name**: A proper name for the item being purchased.
+* 3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
+* 3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
+* 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
+* 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
 ## Scenario #7: Invoice for Services Rendered to an International Customer
 
