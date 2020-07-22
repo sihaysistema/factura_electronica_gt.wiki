@@ -7,9 +7,10 @@ Several accounting documents exist in Guatemala, and each has a specific and par
 ## Initial configuration
 Before we can move to scenarios, it is advisable to configure all the fields that will come in handy for managing our reports properly.
 
+
 1. **Company**: Once you have a production ERPNext server, company will have been created. It is assumed you have already configured default accounts for stock, payable and receivable, etc.
-1.1 **Address**:  Company address must at least have the country and Establishment ID Number (a specific number used for electronic invoicing and tax purposes, chosen by company managers). This address is the official fiscal address to be displayed in invoices.
-1.2 **Tax Witholding Ranges Table**: Specify the tax withholding ranges for Income Tax Payable (ISR Por pagar), Income Tax Receivable (ISR Por cobrar), VAT Payable (IVA por Pagar), VAT Receivable (IVA por Cobrar), Income Tax Rate, Sales Tax Rate.  Also specify the lower and upper amounts for income tax calculations with the applicable rates in the child table for [issue 173](https://github.com/sihaysistema/factura_electronica_gt/issues/173)
+* 1.1 **Address**:  Company address must at least have the country and Establishment ID Number (a specific number used for electronic invoicing and tax purposes, chosen by company managers). This address is the official fiscal address to be displayed in invoices.
+* 1.2 **Tax Withholding Ranges Table**: Specify the tax withholding ranges for Income Tax Payable (ISR Por pagar), Income Tax Receivable (ISR Por cobrar), VAT Payable (IVA por Pagar), VAT Receivable (IVA por Cobrar), Income Tax Rate, Sales Tax Rate.  Also specify the lower and upper amounts for income tax calculations with the applicable rates in the child table for [issue 173](https://github.com/sihaysistema/factura_electronica_gt/issues/173)
 2. **Account**: Create a Chargeable account destined to keep track VAT Payable amount
 3. **Account**: Create a Chargeable account destined to keep track VAT Receivable amount (Credito Fiscal)
 4. **Purchase Taxes & Charges Table**: Make sure create a Template with the following field values:
@@ -53,14 +54,14 @@ Doctype Requirements (Purchase Invoice):
 
 1. **Purchase Taxes & Charges Table**: The default template will be selected for you.
 2. **Supplier**:  A properly configured supplier, which must have
-3.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
-3.2 **Address**:  At the very least, the Country for supplier must be specified, along with other required fields.
+* 2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer) or the correct Taxpayer ID Number.
+* 2.2 **Address**:  At the very least, the Country for supplier must be specified, along with other required fields.
 3. **Item**: An item with at least these fields and corresponding values:
-3.1 **Name**: A proper name for the item being purchased.
-3.2 **Maintain Stock**: 1   (Any physical item must have stock tracking enabled for correct accounting. Does not affect tax calculations in our reports)
-3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
-3.4 **Is Good**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
-3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
+* 3.1 **Name**: A proper name for the item being purchased.
+* 3.2 **Maintain Stock**: 1   (Any physical item must have stock tracking enabled for correct accounting. Does not affect tax calculations in our reports)
+* 3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
+* 3.4 **Is Good**: 1 .  In the Excise Taxes section, check the "Is Good" select field.
+* 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
 ## Scenario #2: Invoice for Services Purchased locally
 
@@ -85,6 +86,7 @@ Doctype Requirements (Purchase Invoice):
 In this scenario, our Company donates to an entity such as an association, foundation or other non-profit. The donation is for Q5,000. The entity's address is the same as invoiced company's country, which means a purchase invoice will be created, but no VAT will be registered.
 
 Doctype Requirements (Purchase Invoice):
+
 
 1. **Purchase Taxes & Charges Table**: You MUST select the correct template when creating a Receipt or Proof of payment (Comprobante)
 **Purchase Taxes & Charges Table**: Make sure create a Template with the following field values:
