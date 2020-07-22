@@ -1,4 +1,4 @@
-DUCA or Declaración Unica Centroamericana para el Comercio Intrarregional y el Tránsito Terrestre
+# DUCA or Declaración Única Centroamericana para el Comercio Intrarregional y el Tránsito Terrestre
 * [Declaración Única Centroamericana (DUCA)](https://portal.sat.gob.gt/portal/declaracion-unica-centroamericana-duca/)
 * [Information Video - Spanish](https://youtu.be/eZ9LLMEhF4M)
 
@@ -12,6 +12,10 @@ This format completely replaces the following previous formats:
 * Goods Declaration (Declaración de Mercancías aka "DUA-GT")
 
 This format must be included with any foreign purchase that has goods valued beyond X amount.
+
+    Our application allows for the registration of these documents within ERPNext, so that these 
+    DUCA documents may be included in the Purchase and Sales Tax Declaration (Asiste libros) and 
+    their taxes declared correctly.
 
 
 ## Future
