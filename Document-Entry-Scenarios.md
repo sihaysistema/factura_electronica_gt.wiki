@@ -113,6 +113,26 @@ Purchase Taxes and Charges Table:
 3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
 3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
 
+## Scenario #4: Special Invoice for Services Purchased locally
+
+In this scenario, our Company acquires services from a supplier not registered with the tax authorities. The amount of the service is for 353.68. This calls for our Company to issue a "Special Invoice". A special invoice is issued by us, to register the tax transaction, from a supplier who is unable to provide us with their Sales Invoice because they are not registered with the tax authorities.
+
+As with any purchase invoice, value added tax rate is 12% included in price.
+
+Doctype Requirements (Purchase Invoice):
+
+1. **Purchase Taxes & Charges Table**: The default template will be selected for you.
+2. **Supplier**:  A properly configured supplier, which must have
+2.1 **Tax ID** & **NIT Proveedor**:  As C/F (Final consumer), because the Supplier is not registered with tax authorities.
+2.2 **Address**: At the very least, the Country for supplier must be specified, along with other required fields.
+2.3 **Contact**: The supplier must have a national ID indicated in our custom field in contact. This is required by Guatemala's Tax Authority for Special Invoices.
+3. **Item**: An item with at least these fields and corresponding values:
+3.1 **Name**: A proper name for the item being purchased.
+3.2 **Maintain Stock**: 0 (Given that this scenario is a service, no need to track stock. Does not affect tax calculations in our reports)
+3.3 **Default UOM**:  IMPORTANT! Choose a default UOM, and make sure the UOM (in its doctype) has a three digit code configured as per our [app requirements](/sihaysistema/factura_electronica_gt/wiki/Unit-of-Measure-conversion-to-working-three-digit-codes). Example: "Unit" = "UNI"
+3.4 **Is Service**: 1 .  In the Excise Taxes section, check the "Is Service" select field.
+3.5 **Other Excise Taxes Fields**: This should be read in our specific [Excise Tax Configuration Article](sihaysistema/factura_electronica_gt/wiki/Configuring-your-Items-for-Excise-Taxes)
+
 
 
 ## Scenario #6: Invoice for Services Rendered locally
