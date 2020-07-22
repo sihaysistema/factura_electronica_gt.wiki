@@ -11,12 +11,18 @@ This format completely replaces the following previous formats:
 (Declaración Única de Mercancías para el Tránsito Aduanero Internacional terrestre aka "DUT")
 * Goods Declaration (Declaración de Mercancías aka "DUA-GT")
 
+This format must be included with any foreign purchase that has goods valued beyond X amount.
+
+
 ## Future
 *  Connect to the ["Customs without paperwork"](https://portal.sat.gob.gt/portal/aduana-sin-papeles/) functionality in Guatemala
 
 
 ## Guatemalan Customs Requirements
 * [Requirements page - spanish](https://portal.sat.gob.gt/portal/requisitos-de-aduanas/#1542209620324-5bd6722c-fbd7)
+
+## Import Guides
+* [Chamber of COmmerce guide for imports](http://ccg.com.gt/web-ccg/wp-content/uploads/2014/05/Guia_Importar-2.pdf)
 
 ## Obsolete
 
