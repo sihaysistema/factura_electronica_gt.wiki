@@ -1,5 +1,6 @@
 DUCA or Declaración Unica Centroamericana para el Comercio Intrarregional y el Tránsito Terrestre
 * [Declaración Única Centroamericana (DUCA)](https://portal.sat.gob.gt/portal/declaracion-unica-centroamericana-duca/)
+* [Information Video - Spanish](https://youtu.be/eZ9LLMEhF4M)
 
 ## Introduction
 According to resolution # 409-2018 of the Council of Ministers of Economic Integration, starting on april 1, 2019, the DUCA format will be implemented.
