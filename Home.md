@@ -21,11 +21,11 @@ These features were added because they are a requirement for each electronic inv
 * Automatically estimate and account for the correct taxes when items with excise taxes are present on the Sales or Purchase Invoices 
 * Automatically sets the pre-configured account for recording excise taxes for Sales and Purchase invoices.
 * Given the compliance needed for excise taxes such as fuel, tobacco, alcohol, cement, and others, each Item now has three checkboxes to specify if item is fuel, a good or a service. This division allows local accountants to generate a purchase book (Libro de Compras) in the format specified by the local tax authority (SAT), by using these selectors to categorize individual items in the Sales Invoice, adding each category properly, estimating their sales tax, net of excise tax properly, and then simply showing these totals in a Sales Invoice report with the proper fields (columns) chosen. Please see our Wiki page on configuring this report.
-
-### July 2020 Extended release features (Tax Reporting)
-We opted to combine planned tax functionality from our dedicated tax app into this one for faster development, and improvements to the existing functionality
 * You can now generate elctronic invoices in other currencies allowed by Guatemala's SAT: USD
 * Massive electronic invoice generation: Some users have a monthly process that requires them to generate more than 100 invoices per ocurrence. To automate this task, we added a massive generation feature, allowing you to load required invoices using a pre-formatted spreadsheet file, initiate the generation or electornic signing process, and keep a log. More info on that page. TK
+
+### July 2020 Extended release features (Tax Reporting)
+We opted to combine planned tax functionality from our dedicated tax app into this one for faster development so we have added the following improvements to the existing functionality:
 * Purchase Ledger: A customized purchase ledger report and print format have been added. This purchase ledger is configured to satisfy the requirements of tax authorities in Guatemala.
 * Sales Ledger: A customized sales ledger report and print format have been added. This sales ledger is configured to satisfy the requirements of tax authorities in Guatemala.
 * Purchase and Sales Tax Declaration ("Asiste Libros"): A report combining both purchases and sales with the required categorization by tax authorities has been added. You can generate a monthly VAT tax declaration directly from this report, delivered as an .asl file (a kind of CSV using Pipes as column separators), and keep a log of which invoices have been declared. This allows you to add invoices extemporaneously as permitted by law and include them in future declarations up two two months before the month of the declaration. More details here.
