@@ -1,7 +1,7 @@
 # FEL
 
 ## Purpose
-Enable generation of electronic invoicing with advanced features
+Enable generation of electronic invoicing with advanced features using the most recent requirements for electronicinvoice generation.
 
 ## Benefits
 This provides users with an added level of security and trust because the invoice or transaction is being signed twice:
