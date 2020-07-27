@@ -1,33 +1,46 @@
 # Factura Electronica Guatemala
 
 ## 1. Purpose
-This application is designed to allow the creation of signed electronic invoices as per Guatemalan requirements through an **Electronic Invoice Generation Service Provider** (EIGSP). Many local companies offer Electronic Invoice Generation services through their own web portals, which despite the advantages of using signed electronic invoices (little or no paper usage), make it cumbersome to keep records centralized and unified. Any company operating their accounting, stock and price lists on their own enterprise management software will have to duplicate data entry on the EIGSP web portal if they already have an accounting system. This makes it cumbersome and time consuming to keep records centralized and unified. This application resolves this, building upon ERPNext's existing Sales Invoice DocType, greatly automating the process of generating a Signed Electronic Invoice. 
+This application is designed to allow the creation of signed electronic invoices as per Guatemalan requirements through an **Electronic Invoice Generation Service Provider** (EIGSP). Many local companies offer Electronic Invoice Generation services through their own web portals, which despite the advantages of using signed electronic invoices (little or no paper usage), make it cumbersome to keep records centralized and unified. Any company operating their accounting, stock and price lists on their own enterprise management software will have to manually duplicate data entry on the EIGSP web portal if they already have an accounting system. This makes it cumbersome and time consuming to keep records centralized and unified. This application aims to resolve this, building upon ERPNext's existing Sales Invoice DocType, greatly automating the process of generating a Signed Electronic Invoice.
 
-## 2. Features
+## 2. Original Features
 * Easily generate an electronic invoice with the click of a button. Adds only one step to the workflow for managing Sales Invoices.
 * Minimal dialog generation: Only serious errors will generate dialogs.
-* Simple error management: You either generate the electronic invoice or you don't. Errors in dialog will point you in the right direction for fast resolution.
+* Simple error management: You either generate the electronic invoice or you don't. Errors in dialogs will point you in the right direction for fast resolution.
 * Separate Application Icon on the Desk (can hide it if desired)
 * Stores several configurations, only one configuration allowed to be active.
 * Keeps individual transaction data for each invoice generated (for auditing and verification purposes)
-* Allows you to match EIGSP DocTypes with your ERPNext DocTypes based on the Naming Series prefix through a dropdown menu. The application will rename the Invoice upon obtaining the officially generated number, and it will uodate all transactions referring to it: (Stock Entry, GL Entry, etc.)
-* Allows you to enter the required three digit alphanumeric UOM codes required by the EIGSP and tax authority, directly on the Unit of Measure DocType.  It loads it automatically when creating an Item.
-* Given the problem of ERP software of providing a precise rounding amount, a field was added to Purchas eand Sales Invoice Items where the user enters the Invoice amount resulting from quantity x rate.  This triggers the goalSeek js library to iterate through 10,000 options of decimals for the quantity, without altering the rate, so that the amount is properly estimated to the amount printed on the physical invoice being entered.  Please see the Wiki “Item amount back calculation” for details.
+* Allows you to match EIGSP DocTypes with your ERPNext DocTypes based on the Naming Series prefix through a dropdown menu. The application will rename the Invoice upon obtaining the officially generated number, and it will update all transactions referring to it: (Stock Entry, GL Entry, etc.)
+* Allows you to enter the required three digit alphanumeric UOM codes required by the EIGSP and tax authority, directly on the Unit of Measure DocType. It loads it automatically when creating an Item.
+* Given the problem of ERP software of providing a precise rounding amount, a field was added to Purchas eand Sales Invoice Items where the user enters the Invoice amount resulting from quantity x rate.  This triggers the goalSeek js library that has been incorporated, to iterate through 10,000 options of decimals for the quantity, without altering the rate, so that the amount is properly estimated to the amount printed on the physical invoice being entered (This is useful when entering pre-existing invoice copies for accounting purposes only).  Please see the Wiki “Item amount back calculation” for details.
+
 ## Extra features
-These features were added because it is a requirement for each electronic invoice to notify if any excise taxes are present.
-* Configure excise taxes on a per item basis (Tax per Unit of Measure)
+These features were added because they are a requirement for each electronic invoice to notify if any excise taxes are present.
+* Configure excise taxes on a per item basis (Tax per Unit of Measure).
 * Specify the account on which the excise tax for a Sales Invoice or a Purchase Invoice will be tallied.
 * Automatically estimate and account for the correct taxes when items with excise taxes are present on the Sales or Purchase Invoices 
 * Automatically sets the pre-configured account for recording excise taxes for Sales and Purchase invoices.
 * Given the compliance needed for excise taxes such as fuel, tobacco, alcohol, cement, and others, each Item now has three checkboxes to specify if item is fuel, a good or a service. This division allows local accountants to generate a purchase book (Libro de Compras) in the format specified by the local tax authority (SAT), by using these selectors to categorize individual items in the Sales Invoice, adding each category properly, estimating their sales tax, net of excise tax properly, and then simply showing these totals in a Sales Invoice report with the proper fields (columns) chosen. Please see our Wiki page on configuring this report.
-Future versions: Will have a Libro de Compras / Libro de Ventas pre-configured for ease of use. Planned for v2.3.0
-## 3. Requirements
-An account with monthly service with any of the EIGSP companies is required for this application to work. Such a service costs approximately $40 a month as of 2017.
+
+### July 2020 Extended release features (Tax Reporting)
+We opted to combine planned tax functionality from our dedicated tax app into this one for faster development, and improvements to the existing functionality
+* You can now generate elctronic invoices in other currencies allowed by Guatemala's SAT: USD
+* Massive electronic invoice generation: Some users have a monthly process that requires them to generate more than 100 invoices per ocurrence. To automate this task, we added a massive generation feature, allowing you to load required invoices using a pre-formatted spreadsheet file, initiate the generation or electornic signing process, and keep a log. More info on that page. TK
+* Purchase Ledger: A customized purchase ledger report and print format have been added. This purchase ledger is configured to satisfy the requirements of tax authorities in Guatemala.
+* Sales Ledger: A customized sales ledger report and print format have been added. This sales ledger is configured to satisfy the requirements of tax authorities in Guatemala.
+* Purchase and Sales Tax Declaration ("Asiste Libros"): A report combining both purchases and sales with the required categorization by tax authorities has been added. You can generate a monthly VAT tax declaration directly from this report, delivered as an .asl file (a kind of CSV using Pipes as column separators), and keep a log of which invoices have been declared. This allows you to add invoices extemporaneously as permitted by law and include them in future declarations up two two months before the month of the declaration. More details here.
+* VAT Tax Conciliation: A report combining the VAT tax payable and VAT tax receivable to clarify whether you need to pay VAT tax or not for the requested period.
+* VAT and Income Tax Retention Report: Tax rules in Guatemala require withholding tax payments depending on tax category matching between company and supplier. This report allows you to keep track of which retentions exist for both purchase and sales invoices. Functionality in the actions button for both sales and purchase invoices allows for creation of these new doctypes, and journal entries with automated calculations of how much is retention and the liquid payment (Cash, Check, etc).
+* Consumable Acquisition Document Report: Similar to the tax retention report, export companies are allowed to claim tax credit on production items. The Consumable Acquisition Record and its report, allow the user to keep track of the invoices that have this document linked. Functionality in the actions button for purchase invoices allows for creation of these new doctypes, and journal entries with automated calculations of the consumable acquisition record portion and the liquid payment (Cash, Check, etc).
+* As a support feature for all the previously mentioned reports, a special section was added that allows the specification of accounts, rates and lower and uppper limits for VAT retentions and income tax retentions.
+  
+## 3. Requirements for Electronic Invoice Generation
+An account with monthly service with any of the supported EIGSP companies is required for this application to work. Such a service costs approximately $40 a month as of 2020. Only one company supported currently.
 
 ## 4. Installation
 To install this application, you must have ERPNext up and running. Please note: This will only work in self-deployed instances of ERPNext installations as of February 2018. Work is underway to bring the excise tax portion to the ERPNext software core.
 
-### 4.1 Login to your ERPNext server vía SSH
+### 4.1 Login to your ERPNext server via SSH
 
 `ssh [user]@[server-address]`
 
