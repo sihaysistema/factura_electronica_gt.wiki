@@ -1,5 +1,5 @@
 Notas:
-* *Para el alcance de estas características y funcionalidad nos referiremos a Retención de Impuestos = Retención de Impuestos*
+* Para el alcance de estas características y funcionalidad nos referiremos a "Tax Retention" = Retención de Impuestos
 * Esta página Wiki se aplica sólo al cumplimiento de la ley fiscal guatemalteca a partir de julio de 2020
 
 # Retenciones de IVA e ISR para pagos de Facturas

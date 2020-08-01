@@ -28,7 +28,7 @@ These features were added because they are a requirement for each electronic inv
 We opted to combine planned tax functionality from our dedicated tax app into this one for faster development so we have added the following improvements to the existing functionality:
 * Purchase Ledger: A customized purchase ledger report and print format have been added. This purchase ledger is configured to satisfy the requirements of tax authorities in Guatemala.
 * Sales Ledger: A customized sales ledger report and print format have been added. This sales ledger is configured to satisfy the requirements of tax authorities in Guatemala.
-* Purchase and Sales Tax Declaration ("Asiste Libros"): A report combining both purchases and sales with the required categorization by tax authorities has been added. You can generate a monthly VAT tax declaration directly from this report, delivered as an .asl file (a kind of CSV using Pipes as column separators), and keep a log of which invoices have been declared. This allows you to add invoices extemporaneously as permitted by law and include them in future declarations up two two months before the month of the declaration. More details here.
+* Purchase and Sales Tax Declaration ("Asiste Libros"): A report combining both purchases and sales with the required categorization by tax authorities has been added. You can generate a monthly VAT tax declaration directly from this report, delivered as an .asl file (a kind of CSV using Pipes as column separators), and keep a log of which invoices have been declared. This allows you to add invoices extemporaneously as permitted by law and include them in future declarations up two months before the month of the declaration. More details here.
 * VAT Tax Conciliation: A report combining the VAT tax payable and VAT tax receivable to clarify whether you need to pay VAT tax or not for the requested period.
 * VAT and Income Tax Retention Report: Tax rules in Guatemala require withholding tax payments depending on tax category matching between company and supplier. This report allows you to keep track of which retentions exist for both purchase and sales invoices. Functionality in the actions button for both sales and purchase invoices allows for creation of these new doctypes, and journal entries with automated calculations of how much is retention and the liquid payment (Cash, Check, etc).
 * Consumable Acquisition Document Report: Similar to the tax retention report, export companies are allowed to claim tax credit on production items. The Consumable Acquisition Record and its report, allow the user to keep track of the invoices that have this document linked. Functionality in the actions button for purchase invoices allows for creation of these new doctypes, and journal entries with automated calculations of the consumable acquisition record portion and the liquid payment (Cash, Check, etc).
@@ -83,6 +83,7 @@ Make sure the fields are properly imported into the site with:
 
 You must at the very least have configured the following items in your instance of ERPNext, for every company that will be using the application:
 **Desk > Accounts > Company > [Your company]**
+
 #### 5.1.0 NIT (Tax ID)
 We have configured our own tax id field, so it is imperative that you enter it there also. This will be used for the generation of the electronic invoice.
 
@@ -314,7 +315,7 @@ Open each invoice and click on "Generate Electronic Invoice".
 ## 7. Configure Print Format for ERPNext
 Please see the wiki page for [Creating Sales Invoice Print Formats with Jinja](Print-Formats-with-Jinja.md) for a tutorial
 and a couple of sample Jinja formats that you can try on for size.
- 
+
 ## 8. Upcoming Features
 * POS Support: Generate the electronic invoice automatically upon registering a sale form the POS module, and print it immediately. Requires a working internet connection service for proper functioning.
 * Automated selection of three digit codes based on existing UOMs (Bayesian or AI derived selection?)
