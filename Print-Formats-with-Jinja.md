@@ -138,7 +138,7 @@ In our case, our naming series contains a period "." in ERPNext, so we assign th
 {% set clean_series = original_series.replace(".", "") %}
 ```
 ### Obtain data from other DocTypes
-We gather specific data from other DocTypes, such as your company name, address, custom doctype fields, and other required data.  This needs to be adjusted to what you require for your print format.
+We gather specific data from other DocTypes, such as your company name, address, custom DocType fields, and other required data.  This needs to be adjusted to what you require for your print format.
 
 ```
 {% set company_fields = frappe.get_doc('Company',doc.company) %}
@@ -200,7 +200,7 @@ font-weight: 700;
 color: #99989a !important;
 }
 ```
-Note the `!Important` tag for the color of the alternate text in the CSS declarationright above.  This helps in cases where the style will not load for some reason. (And saves a lot of frustration)
+Note the `Important!` tag for the color of the alternate text in the CSS declarationright above.  This helps in cases where the style will not load for some reason. (And saves a lot of frustration)
 
 ### Title styles
 Now we define the styles for the Title on the invoice. As before, we declare the starting position, the style, and then the correction block.  The correction block will be present after each element's style. I opted to have control over each individual element from the start, and clearly I could manage general styles to simplify, but in this ocassion, I like to have control over each individual element. Hence the long style declaration.
