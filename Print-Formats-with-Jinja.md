@@ -254,7 +254,7 @@ left: {{ corrected_left_serie }}cm;
 }
 ```
 ### Invoice numbering series style
-This block is similar to theabove block, but for the invoice naming series numbers.
+This block is similar to the above block, but for the invoice naming series numbers.
 
 ```
 /* Indicate the position in cm from the top and left of origin: 0,0 */

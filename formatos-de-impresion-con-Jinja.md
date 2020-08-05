@@ -240,7 +240,6 @@ alineación vertical: media;
 ```
 
 ### Limpiar la serie de nombres
-### Limpiar la serie de nombres
 En nuestro caso, nuestra serie de nombres contiene un punto "." en ERPNext, por lo que asignamos el valor a una variable que limpiamos con el método de reemplazo de Python. Nótese que aquí utilizamos la metodología de la **Declaración** Jinja como se muestra arriba usando `{% %}` para encerrar la asignación de la variable pitón u otra declaración.
 
 EN:
@@ -504,11 +503,1458 @@ izquierda: {{ corrected_left_serie }}cm;
 ### Numeración de facturas estilo serie
 Este bloque es similar al anterior, pero para la factura que nombra los números de serie.
 
+EN:
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_corr = 2.5 %}
+{% set left_corr = 14.32 %}
+
+/* Indicate the seller company numbering series style for text, color, size and other parameters */
+p.doc-correlativo{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 700;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_corr = top_corr + error_top_cm %}
+{% set corrected_left_corr = left_corr + error_left_cm %}
+span.doc-correlativo{
+position: absolute;
+top: {{corrected_top_corr}}cm;
+left: {{corrected_left_corr}}cm;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% establecer corr. superior = 2.5 %}
+{% establecer corr. izquierdo = 14.32 %}
+
+/* Indique el estilo de la serie de numeración de la empresa vendedora para el texto, el color, el tamaño y otros parámetros */
+p.doc-correlativo{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 10pt;
+peso de la fuente: 700;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected top corr = top corr + error top cm %}
+{% set corrected left corr = left_corr + error left cm %}
+span.doc-correlativo{
+posición: absoluta;
+superior: {{corregido_top_corr}}cm;
+izquierda: {{corrected_left_corr}}cm;
+}
+```
+
+### Dirección de la compañía vendedora
+Para esta factura, la dirección se divide en tres líneas separadas. Así que hemos declarado el estilo de cada una. Teóricamente podrías declarar un solo estilo para el tamaño de la fuente de la dirección, el peso y el color. Sólo dejo esto para el control cuando diseñe la factura.
+
+EN:
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_company_address_1 = 2.90 %}
+{% set left_company_address_1 = 0.8 %}
+{% set top_company_address_2 = 3.25 %}
+{% set left_company_address_2 = 0.8 %}
+{% set top_company_address_3 = 3.65 %}
+{% set left_company_address_3 = 0.8 %}
+
+/* Indicate the seller company address style for text, color, size and other parameters */
+p.address1{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 9pt;
+font-weight: 200;
+color: #99989a !important;
+}
+p.address2{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 9pt;
+font-weight: 200;
+color: #99989a !important;
+}
+p.address3{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 9pt;
+font-weight: 200;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_company_address_1 = top_company_address_1 + error_top_cm %}
+{% set corrected_left_company_address_1 = left_company_address_1 + error_left_cm %}
+span.address1{
+position: absolute;
+top: {{ corrected_top_company_address_1 }}cm;
+left: {{ corrected_left_company_address_1 }}cm;
+}
+{% set corrected_top_company_address_2 = top_company_address_2 + error_top_cm %}
+{% set corrected_left_company_address_2 = left_company_address_2 + error_left_cm %}
+span.address2{
+position: absolute;
+top: {{ corrected_top_company_address_2 }}cm;
+left: {{ corrected_left_company_address_2 }}cm;
+}
+{% set corrected_top_company_address_3 = top_company_address_3 + error_top_cm %}
+{% set corrected_left_company_address_3 = left_company_address_3 + error_left_cm %}
+span.address3{
+position: absolute;
+top: {{ corrected_top_company_address_3 }}cm;
+left: {{ corrected_left_company_address_3 }}cm;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% establecer dirección_de_compañía_superior_1 = 2.90 %}
+{% establecer dirección_de_compañía_izquierda_1 = 0.8 %}
+{% establecer  dirección_de_compañía_2 = 3.25 %}
+{% establecer dirección_de_compañía_de_la_izquierda_2 = 0.8 %}
+{% establecer dirección_de_compañía_superior_3 = 3.65 %}
+{% establecer dirección_de_compañía_de_izquierda_3 = 0.8 %}
+
+/* Indique el estilo de la dirección de la empresa vendedora para el texto, el color, el tamaño y otros parámetros */
+p.dirección1{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 9pt;
+peso de la fuente: 200;
+color: #99989a !importante;
+}
+p.dirección2{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 9pt;
+peso de la fuente: 200;
+color: #99989a !importante;
+}
+p.dirección3{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 9pt;
+peso de la fuente: 200;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_company_address_1 = top_company_address_1 + error_top_cm %}
+{% set corrected_left_company_address_1 = left_company_address_1 + error_left_cm %}
+span.address1{
+posición: absoluta;
+superior: {{ corrected_top_company_address_1 }}cm;
+a la izquierda: {{ corrected_left_company_address_1 }}cm;
+}
+{% set corrected_top_company_address_2 = top_company_address_2 + error_top_cm %}
+{% set corrected_left_company_address_2 = left_company_address_2 + error_left_cm %}
+span.address2{
+posición: absoluta;
+superior: {{ corrected_top_company_address_2 }}cm;
+a la izquierda: {{ corrected_left_company_address_2 }}cm;
+}
+{% set corrected_top_company_address_3 = top_company_address_3 + error_top_cm %}
+{% set corrected_left_company_address_3 = left_company_address_3 + error_left_cm %}
+span.address3{
+posición: absoluta;
+superior: {{ corrected_top_company_address_3 }}cm;
+a la izquierda: {{ corrected_left_company_address_3 }}cm;
+}
+```
+
+### Estilos de correo electrónico de la compañía vendedora
+El mismo patrón, ahora para el correo electrónico de la empresa vendedora (su empresa))
+
+EN:
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_company_email = 4.25 %}
+{% set left_company_email = 0.8 %}
+
+/* Indicate the seller company e-mail style for text, color, size and other parameters */
+p.company_email{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 9pt;
+font-weight: 600;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_company_email = top_company_email + error_top_cm %}
+{% set corrected_left_company_email = left_company_email + error_left_cm %}
+span.company_email{
+position: absolute;
+top: {{ corrected_top_company_email }}cm;
+left: {{ corrected_left_company_email }}cm;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% set top_company_email = 4.25 %}
+{% set left_company_email = 0.8 %}
+
+/* Indique el estilo de correo electrónico de la empresa vendedora para el texto, el color, el tamaño y otros parámetros */
+p.company_email{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 9pt;
+peso de la fuente: 600;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_company_email = top_company_email + error_top_cm %}
+{% set corrected_left_company_email = left_company_email + error_left_cm %}
+span.company_email{
+posición: absoluta;
+superior: {{corregido_top_company_email }}cm;
+a la izquierda: {{ corrected_left_company_email }}cm;
+}
+```
+
+### Nombre de la compañía vendedora
+El nombre de la empresa vendedora tiene que estar impreso en la factura, así que aquí definimos el estilo para eso.
+
+EN:
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_doc_nombre_empresa = 4.97 %}
+{% set left_doc_nombre_empresa = 0.8 %}
+
+/* Indicate the seller company name style for text, color, size and other parameters */
+p.doc-nombre-empresa{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 200;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_doc_nombre_empresa = top_doc_nombre_empresa + error_top_cm %}
+{% set corrected_left_doc_nombre_empresa = left_doc_nombre_empresa + error_left_cm %}
+span.doc-nombre-empresa{
+position: absolute;
+top: {{corrected_top_doc_nombre_empresa}}cm;
+left: {{corrected_left_doc_nombre_empresa}}cm;
+width: {{ corr_item_table_width }}cm !important;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% set top_doc_nombre_empresa = 4.97 %}
+{% set left_doc_nombre_empresa = 0.8 %}
+
+/* Indique el estilo del nombre de la empresa vendedora para el texto, el color, el tamaño y otros parámetros */
+p.doc-nombre-empresa{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 10pt;
+peso de la fuente: 200;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_doc_nombre_empresa = top_doc_nombre_empresa + error_top_cm %}
+{% set corrected_left_doc_nombre_empresa = left_doc_nombre_empresa + error_left_cm %}
+span.doc-nombre-empresa{
+posición: absoluta;
+superior: {{corregido_top_doc_nombre_empresa}}cm;
+izquierda: {{corrected_left_doc_nombre_empresa}}cm;
+ancho: {{ corr_item_table_width }}cm !importante;
+}
+```
+
+### Compañía vendedora Identificación fiscal (NIT)
+El número de identificación del contribuyente de la empresa vendedora tiene que estar impreso en la factura, así que aquí definimos el estilo para eso.
+
+EN: 
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_doc_tax_id_empresa = 5.37 %}
+{% set left_doc_tax_id_empresa = 0.8 %}
+
+/* Indicate the seller company tax id style for text, color, size and other parameters */
+p.doc-tax-id-empresa{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 200;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_doc_tax_id_empresa = top_doc_tax_id_empresa + error_top_cm %}
+{% set corrected_left_doc_tax_id_empresa = left_doc_tax_id_empresa + error_left_cm %}
+span.doc-tax-id-empresa{
+position: absolute;
+top: {{corrected_top_doc_tax_id_empresa}}cm;
+left: {{corrected_left_doc_tax_id_empresa}}cm;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% set top_doc_tax_id_empresa = 5.37 %}
+{% set left_doc_tax_id_empresa = 0.8 %}
+
+/* Indique el estilo de identificación fiscal de la empresa vendedora para el texto, el color, el tamaño y otros parámetros */
+p.doc-tax-id-empresa{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 10pt;
+peso de la fuente: 200;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_doc_tax_id_empresa = top_doc_tax_id_empresa + error_top_cm %}
+{% set corrected_left_doc_tax_id_empresa = left_doc_tax_id_empresa + error_left_cm %}
+span.doc-tax-id-empresa{
+posición: absoluta;
+superior: {{corregido_top_doc_tax_id_empresa}}cm;
+izquierda: {{corrected_left_doc_tax_id_empresa}}cm;
+}
+```
+
+### Estilos de fechas de emisión
+Se requiere la fecha de emisión de la factura, y los estilos se declaran aquí.
+
+EN: 
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_fecha_doc = 6.50 %}
+{% set left_fecha_doc = 0.8 %}
+
+/* Indicate the issue date style for text, color, size and other parameters */
+p.fecha-documento{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 11pt;
+font-weight: 700;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_fecha_doc = top_fecha_doc + error_top_cm %}
+{% set corrected_left_fecha_doc = left_fecha_doc + error_left_cm %}
+span.fecha-documento{
+position: absolute;
+top: {{corrected_top_fecha_doc}}cm;
+left: {{corrected_left_fecha_doc}}cm;
+width: {{ corr_item_table_width }}cm !important;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% set top_fecha_doc = 6.50 %}
+{% set left_fecha_doc = 0.8 %}
+
+/* Indique el estilo de la fecha de emisión para el texto, el color, el tamaño y otros parámetros */
+p.fecha-documento{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 11pt;
+peso de la fuente: 700;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_fecha_doc = top_fecha_doc + error_top_cm %}
+{% set corrected_left_fecha_doc = left_fecha_doc + error_left_cm %}
+span.fecha-documento{
+posición: absoluta;
+superior: {{corregido_top_fecha_doc}}cm;
+izquierda: {{corrected_left_fecha_doc}}cm;
+ancho: {{ corr_item_table_width }}cm !importante;
+}
+```
+
+### Estilos de nombres de clientes
+Se requiere el nombre del cliente de ERPNext para la factura, y los estilos se declaran aquí.
+
+EN:
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_direccion = 8.36 %}
+{% set left_direccion = 0.8 %}
+
+/* Indicate the customer address style for text, color, size and other parameters */
+p.direccion{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 11pt;
+font-weight: 700;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_direccion = top_direccion + error_top_cm %}
+{% set corrected_left_direccion = left_direccion + error_left_cm %}
+span.direccion{
+position: absolute;
+top: {{corrected_top_direccion}}cm;
+left: {{corrected_left_direccion}}cm;
+width: {{ corr_item_table_width }}cm !important;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% set top_direccion = 8.36 %}
+{% set left_direccion = 0.8 %}
+
+/* Indique el estilo de la dirección del cliente para el texto, el color, el tamaño y otros parámetros */
+p.direccion{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 11pt;
+peso de la fuente: 700;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_direccion = top_direccion + error_top_cm %}
+{% set corrected_left_direccion = left_direccion + error_left_cm %}
+span.direccion{
+posición: absoluta;
+superior: {{corregido_top_direccion}}cm;
+izquierda: {{corrected_left_direccion}}cm;
+ancho: {{ corr_item_table_width }}cm !importante;
+}
+```
+
+### Estilos de Identificación del contribuyente
+La identificación de cliente y contribuyente de ERPNext está legalmente obligada a aparecer en la factura, por lo que los estilos se declaran aquí.
+
+EN:
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_nit = 9.16 %}
+{% set left_nit = 0.8 %}
+
+/* Indicate the customer address style for text, color, size and other parameters */
+p.nit{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 700;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_nit = top_nit + error_top_cm %}
+{% set corrected_left_nit = left_nit + error_left_cm %}
+span.nit{
+position: absolute;
+top: {{corrected_top_nit}}cm;
+left: {{corrected_left_nit}}cm;
+width: {{ corr_item_table_width }}cm !important;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% set top_nit = 9.16 %}
+{% set left_nit = 0.8 %}
+
+/* Indique el estilo de la dirección del cliente para el texto, el color, el tamaño y otros parámetros */
+p.nit{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 10pt;
+peso de la fuente: 700;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_nit = top_nit + error_top_cm %}
+{% set corrected_left_nit = left_nit + error_left_cm %}
+span.nit{
+posición: absoluta;
+superior: {{{corregido_top_nit}}cm;
+izquierda: {{corrected_left_nit}}cm;
+ancho: {{ corr_item_table_width }}cm !importante;
+}
+```
 
 
 
+## "Bloque superior" de la factura
+
+OK. En este punto hemos definido lo que me gusta llamar el "Bloque Superior" de la factura, que contiene elementos que definen la factura. A continuación, declararemos los estilos de los elementos.  He encontrado que usar una tabla **HTML** es más efectivo para esto. Pero hay que tener cuidado de definir correctamente los estilos de los elementos de la tabla para que se muestren con precisión.
 
 
 
+### Valores de alineación de texto dentro de las celdas
+Hay una forma particular de declarar los encabezados de una tabla, y aún así debo implementar la declaración HTML en consecuencia.
 
+EN:
+
+```
+/* Indicate the starting position of the table in cm from top and left */
+{% set top_items = 9.85 %}
+{% set left_items = 0.8 %}
+
+/* Indicate the height of the header for the table in pixels */
+{% set height_encabezado = 22 %}
+
+/* Indicate the vertical alignment of the text in the header of the table in pixels */ FIXME!
+/* vertical-align: Working OK the use of a string of text alignment */
+{% set vert_align_encabezado = "middle" %}
+
+/* Indicate where you align the quantity horizontally within the cell in the item table */
+/*  "left", "right", "center", "justify", "char" */
+{% set cantidad_align = "left" %}
+
+/* Indicate where you align the description horizontally within the cell in the item table */
+/*  "left", "right", "center", "justify", "char" */
+{% set descripcion_align = "left" %}
+
+/* Indicate where you align the unit price horizontally within the cell in the item table */
+/*  "left", "right", "center", "justify", "char" */
+{% set precio_unitario_align = "left" %}
+
+/* Indicate where you align the subtotal amount horizontally within the cell in the item table */
+/*  "left", "right", "center", "justify", "char" */
+{% set valor_subtotal_align = "left" %}
+
+```
+
+ES:
+
+```
+/* Indique la posición inicial de la mesa en cm. de la parte superior e izquierda */
+{% set top_items = 9.85 %}
+{% set left_items = 0.8 %}
+
+/* Indique la altura del encabezado de la tabla en píxeles */
+{% set height_encabezado = 22 %}
+
+/* Indique la alineación vertical del texto en el encabezado de la tabla en píxeles */ ¡CORRECTO!
+/* Alineación vertical: Funciona bien el uso de una cadena de alineación de texto */
+{% set vert_align_encabezado = "middle" %}
+
+/* Indique dónde alinea la cantidad horizontalmente dentro de la celda en la tabla de artículos */
+/* "izquierda", "derecha", "centro", "justificar", "char" */
+{% set cantidad_align = "left" %}
+
+/* Indique dónde se alinea la descripción horizontalmente dentro de la celda en la tabla de elementos */
+/* "izquierda", "derecha", "centro", "justificar", "char" */
+{% set descripcion_align = "left" %}
+
+/* Indique dónde alinea el precio unitario horizontalmente dentro de la celda en la tabla de artículos */
+/* "izquierda", "derecha", "centro", "justificar", "char" */
+{% set precio_unitario_align = "izquierda" %}
+
+/* Indique dónde alinea la cantidad de subtotal horizontalmente dentro de la celda en la tabla de elementos */
+/* "izquierda", "derecha", "centro", "justificar", "char" */
+{% set valor_subtotal_align = "left" %}
+
+```
+
+### Master alineación de todos los elementos
+Este es el lugar donde pasarás la mayor parte del tiempo arreglando los artículos. Serán necesarias varias impresiones de prueba y errores para ajustar.  Sin embargo, comenzar con una declaración de variables sólidas e imprimir en una imagen escaneada de su formato le ayudará a alinear y salir más rápidamente de la fase de configuración del formato de impresión.
+
+En este caso particular, me pareció eficaz declarar dos tablas diferentes, una para los elementos y otra para el pie de página, porque era más fácil alinear los elementos de abajo sin afectar a la forma en que se mostrarán los elementos de arriba.
+
+```
+span.items{
+position: absolute;
+top: {{ corrected_top_items }}cm;
+left: {{ corrected_left_items }}cm;
+width:
+}
+
+table.items-example{
+width: {{ corr_item_table_width }}cm;
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+/*height: 1cm;*/
+height: 16.00cm;
+border-spacing: 0;
+padding: 1px;
+border-collapse: collapse;
+border: 1px;
+text-color: #99989a !important;
+font-size: 10pt;
+font-weight: 700;
+font-color: #99989a !important;
+border-style: solid;
+border-color: #99989a !important;
+}
+
+table.items-example-footer{
+width: {{ corr_item_table_width }}cm;
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+/*height: 1cm;*/
+height: 1.0cm;
+border-spacing: 0;
+padding: 1px;
+border-collapse: collapse;
+border: 1px;
+text-color: #99989a !important;
+font-size: 10pt;
+font-weight: 700;
+font-color: #99989a !important;
+border-style: solid;
+border-color: #99989a !important;
+}
+```
+
+Fíjate en cómo tenemos que usar en varias declaraciones CSS el modificador ``Importante`` para asegurarnos de que estos elementos se muestran correctamente.
+
+### Declaraciones de estilo de la tabla
+Ahora que tenemos las variables y los estilos de tabla, podemos especificar los valores individuales para elementos específicos de la tabla. Lo más importante aquí es la declaración de los anchos, utilizando un valor porcentual. Este será un cambio de valor de prueba y error, pero hemos encontrado que son eficaces.
+
+```
+td.cantidad-header {
+width: 8%
+padding: 9px;
+background-color: #99989a !important;
+height: {{ height_encabezado }}px;
+text-align: {{ valor_cantidad_align }};
+}
+p.cantidad-header{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 700;
+color: #FFFFFF !important;
+}
+td.cantidad{
+width: 8%
+padding: 0px;
+/*align: left|right|center|justify|char */
+text-align: {{ cantidad_align }};
+}
+p.cantidad{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 600;
+color: #99989a !important;
+}
+td.descripcion-header{
+width: 56%
+padding: 9px;
+background-color: #99989a !important;
+height: {{ height_encabezado }}px;
+text-align: {{ valor_descripcion_align }};
+}
+p.descripcion-header{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 600;
+color: #FFFFFF !important;
+}
+td.descripcion{
+width: 56%
+padding:0px;
+/*align: left|right|center|justify|char */
+text-align: {{ descripcion_align }};
+}
+p.descripcion{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 600;
+color: #99989a !important;
+}
+td.precio_unitario-header {
+width: 17%
+padding: 9px;
+background-color: #99989a !important;
+height: {{ height_encabezado }}px;
+text-align: {{ valor_precio_unitario_align }};
+}
+p.precio_unitario-header{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 700;
+color: #FFFFFF !important;
+}
+td.precio_unitario{
+width: 17%
+padding:0px;
+text-align: {{ precio_unitario_align }};
+}
+p.precio_unitario{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 600;
+color: #99989a !important;
+}
+td.valor_subtotal-header {
+width: 17%
+padding: 9px;
+background-color: #99989a !important;
+height: {{ height_encabezado }}px;
+text-align: {{ valor_subtotal_align }};
+}
+p.valor_subtotal-header {
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 700;
+color: #FFFFFF !important;
+}
+td.valor_subtotal {
+width: 17%
+padding:0px;
+text-align: {{ valor_subtotal_align }};
+}
+p.valor_subtotal {
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 600;
+color: #99989a !important;
+}
+td.total-en-letras {
+width: 71%
+padding:0px;
+text-align: {{ valor_subtotal_align }};
+}
+td.total {
+width: 29%
+padding:0px;
+text-align: {{ valor_subtotal_align }};
+}
+```
+
+### Tablas de declaraciones al pie de la mesa
+Finalmente declaramos los estilos de todos los elementos de pie de página de la tabla, como Total en palabras, Total, Firma digital y Elementos requeridos fiscalmente. El aspecto importante aquí, particularmente en el contexto de la aplicación para la cual este archivo está alojado, es la firma digital de la factura electrónica **aka** *CAE*.
+
+#### Estilos de valor total y posición
+
+EN:
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_total = 26.30 %}
+{% set left_total = 15.28 %}
+
+/* Indicate the item total style for text, color, size and other parameters */
+p.total{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 10pt;
+font-weight: 700;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_total = top_total + error_top_cm %}
+{% set corrected_left_total = left_total + error_left_cm %}
+span.total{
+position: absolute;
+top: {{corrected_top_total}}cm;
+left: {{corrected_left_total}}cm;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% set top_total = 26.30 %}
+{% set left_total = 15.28 %}
+
+/* Indique el estilo total del artículo para el texto, el color, el tamaño y otros parámetros */
+p.total{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 10pt;
+peso de la fuente: 700;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_total = top_total + error_top_cm %}
+{% set corrected_left_total = left_total + error_left_cm %}
+span.total{
+posición: absoluta;
+superior: {{corregido_top_total}}cm;
+izquierda: {{corrected_left_total}}cm;
+}
+```
+
+#### Estilos y posición de la Firma Digital (CAE)
+
+EN: 
+
+```
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_cae = 27.00 %}
+{% set left_cae = 0.8 %}
+
+/* Indicate the CAE style for text, color, size and other parameters */
+p.cae{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 9pt;
+font-weight: 400;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_cae = top_cae + error_top_cm %}
+{% set corrected_left_cae = left_cae + error_left_cm %}
+span.cae{
+position: absolute;
+top: {{corrected_top_cae}}cm;
+left: {{corrected_left_cae}}cm;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% set top_cae = 27.00 %}
+{% set left_cae = 0.8 %}
+
+/* Indique el estilo CAE para el texto, el color, el tamaño y otros parámetros */
+p.cae{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 9pt;
+peso de la fuente: 400;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_cae = top_cae + error_top_cm %}
+{% set corrected_left_cae = left_cae + error_left_cm %}
+span.cae{
+posición: absoluta;
+superior: {{corregido_top_cae}}cm;
+izquierda: {{corrected_left_cae}}cm;
+}
+```
+
+#### Resolución de la entidad fiscal (números de autorización) y otros elementos
+La entidad fiscal requiere la impresión de la resolución o autorización oficial para hacer facturas.  Esto ayuda a su proceso de auditoría, y por lo tanto debe ser impreso en las facturas.  Si esto no se tiene en cuenta, pueden producirse sanciones.
+
+EN:
+
+```ES:
+/* Indicate the position in cm from the top and left of origin: 0,0 */
+{% set top_resolucion = 27.30 %}
+{% set left_resolucion = 0.8 %}
+
+/* Indicate the Resolution style for text, color, size and other parameters */
+p.resolucion{
+font-family: avenir, 'avenir next', helvetica, arial, sans-serif;
+font-size: 8pt;
+font-weight: 200;
+color: #99989a !important;
+}
+
+/* DO NOT MODIFY THIS */
+{% set corrected_top_resolucion = top_resolucion + error_top_cm %}
+{% set corrected_left_resolucion = left_resolucion + error_left_cm %}
+span.resolucion{
+position: absolute;
+top: {{ corrected_top_resolucion }}cm;
+left: {{ corrected_left_resolucion }}cm;
+}
+```
+
+ES:
+
+```
+/* Indique la posición en cm. de la parte superior y la izquierda del origen: 0,0 */
+{% set top_resolución = 27.30 %}
+{% set left_resolucion = 0.8 %}
+
+/* Indique el estilo de resolución para el texto, el color, el tamaño y otros parámetros */
+p.resolución{
+familia de fuentes: avenir, 'avenir next', helvetica, arial, sans-serif;
+tamaño de la fuente: 8pt;
+peso de la fuente: 200;
+color: #99989a !importante;
+}
+
+/* NO MODIFIQUEN ESTO.
+{% set corrected_top_resolucion = top_resolucion + error_top_cm %}
+{% set corrected_left_resolucion = left_resolucion + error_left_cm %}
+span.resolucion{
+posición: absoluta;
+superior: {{ corregido_top_resolución }}cm;
+izquierda: {{ corrected_left_resolucion }}cm;
+}
+```
+
+### Cerrando la etiqueta de estilo
+Con esto, concluimos las declaraciones de estilo, y para este ejemplo son unas 705 líneas. Se podría definir esto en un archivo separado, y enlazarlo a este HTML, un truco sería colocar el archivo CSS a enlazar dentro de la carpeta **privada** en ERPNext, y enlazarlo.  Opté por definirlo aquí porque no me gusta depender mucho de otros archivos, ya que el archivo CSS podría ser borrado accidentalmente por otro usuario con privilegios similares.
+
+```
+</style>
+```
+
+## HTML
+Ahora finalmente comenzamos con la declaración HTML para llenar el documento con los elementos reales dibujándolos en el puerto de vista Esto crea la factura de venta real!
+
+### Comienza el HTML y la primera alineación `<div>`.
+Este elemento es el contenedor vacío dentro del cual colocaremos todos los demás elementos. Este es el elemento de alineación inicial. Todo se define en términos de este elemento div y alinea todo al punto de origen 0,0
+
+EN:
+
+```
+<!-- 2. HTML Begins -->
+<!--  2.1 First div, container begins -->
+<div class="general">
+<!--  2.1 First div, container ends -->
+```
+
+ES:
+
+```
+<!-- 2. El HTML comienza -->
+<!-- 2.1 Primera inmersión, comienza el contenedor -->
+<div class="general">
+<!-- 2.1 Primera inmersión, extremos del contenedor -->
+```
+
+
+
+### Tamaño del documento
+Ahora definimos el tamaño del documento, tomando todas las variables de tamaño declaradas en la clase CSS nombrada arriba.
+
+EN:
+
+```
+<!-- 2.2 Document Size Begins -->
+<!-- This div defines the size of the entire document. This "expands" the document to fill the viewport size also declared above.-->
+    <div class="tamano_documento">
+<!-- 2.2 Document Size Ends -->
+```
+
+ES:
+
+```
+<!-- 2.2 El tamaño del documento comienza -->
+<Esta división define el tamaño de todo el documento. Esto "expande" el documento para llenar el tamaño de la vista también declarado anteriormente.
+    <div class="tamano_documento">
+<!-- 2.2 El tamaño del documento termina -->
+```
+
+### Colocación de logotipos
+Colocamos el logo. En lugar de un "div" usamos un "elemento de espacio".  Aquí utilizamos variables específicas al **imprimirlas** con Jinja usando la metodología de **expresión** con *{{* y *}}*
+
+EN:
+
+```html
+<!-- 2.3 Logo Begins -->
+span class="doc-logo">
+<img class="logo" src="{{ logo_path_to_image }}" alt="{{logo_alt_text }}">
+</span>
+<!-- 2.3 Logo Ends -->
+```
+
+ES:
+
+```html
+<!-- 2.3 El logo comienza -->
+span class="doc-logo">
+<img class="logo" src="{{ logo_path_to_image }}" alt="{{logo_alt_text }}">
+</span>
+<!-- 2.3 Logotipo termina -->
+```
+
+### Colocación del título
+Colocamos el título. De nuevo, con una declaración Jinja `{{{{ }}`. Fíjese que estamos encerrando un método Frappe dentro de la declaración, con el objetivo de que sea traducido.
+
+EN:
+
+````html
+<!-- 2.4 Title Begins -->
+<span class="doc-titulo">
+<p class="doc-titulo">{{ _("FACTURA") }}</p>
+</span>
+<!-- 2.4 Title Ends -->
+````
+
+ES:
+
+````
+<!-- 2.4 El título comienza -->
+<span class="doc-titulo">
+<p class="doc-titulo">{{{ _("FACTURA") }}</p>
+</span>
+<!-- 2.4 El título termina -->
+````
+
+### Naming Series placement
+Colocamos el título de la serie de numeración. De nuevo, con una declaración Jinja `{{}}`. Usamos la variable clean_series después de eliminar el punto con una declaración Jinja `{% %}`.
+
+EN: 
+
+````
+<!-- 2.5 Naming Series Begins -->
+<span class="doc-serie">
+<p class="doc-serie">{{ _("SERIE") }}: {{ clean_series }}
+</p>
+</span>
+<!-- 2.5 Naming Series Ends -->
+````
+
+ES:
+
+````
+<!-- 2.5 La serie de nombres comienza -->
+<span class="doc-serie">
+<p class="doc-serie">{{{ _("SERIE") }}: {{ clean_series }}
+</p>
+</span>
+<2.5 La serie de nombres termina...
+````
+
+### Colocación de la serie de numeración
+Colocamos la serie de numeración real. De nuevo, con una declaración Jinja precedida de un texto traducible (para el futuro) `{{{}}`.
+
+EN: 
+
+```
+<!-- 2.6 Title Begins -->
+<span class="doc-correlativo">
+<p class="doc-correlativo">{{ _("No.") }}: {{ doc.name }}</p>
+</span>
+<!-- 2.6 Title Ends -->
+```
+
+ES:
+
+```
+<!-- 2.6 El título comienza -->
+<span class="doc-correlativo">
+<p class="doc-correlativo">{{{ _("No.") }}: {{ doc.name }}</p>
+</span>
+<!-- 2.6 El título termina -->
+```
+
+### Dirección de la compañía de facturación
+Colocamos las tres líneas para la dirección. Los estilos ayudan a cambiar cada estilo de línea, pero los datos que se incluyen son diferentes y modificables.  En este caso usamos una línea para la dirección real, otra para los datos de la ubicación secundaria, país (cambiándolo todo a mayúsculas con el método `upper()` de Python, seguido de la ciudad y el código postal. Luego la última línea contiene el número de teléfono, que no es requerido sino que es solicitado por algunos clientes.
+
+EN: 
+
+```
+<!-- 2.7 Invoicing company address Begins -->
+<span class="address1">
+<p class="address1">{{ address_fields.address_line1 }}, </p>
+</span>
+<span class="address2">
+<p class="address2">{{ address_fields.address_line2 }} {{ address_fields.country.upper() }}, {{ address_fields.city }}, C.A., {{ address_fields.pincode}}</p>
+</span>
+<span class="address3">
+<p class="address3">TELÉFONO: {{ address_fields.phone }}</p>
+</span>
+<!-- 2.7 Invoicing company address Ends -->
+```
+
+ES:
+
+```
+<2.7 La dirección de la compañía de facturación comienza...
+<span class="address1">
+<p class="address1">{{{ address_fields.address_line1 }}, </p>
+</span>
+<span class="address2">
+<p class="address2">{{{ address_fields.address_line2 }} {{ address_fields.country.upper() }}, {{ address_fields.city }}, C.A., {{ address_fields.pincode}}</p>
+</span>
+<span class="address3">
+<p class="address3">TELÉFONO: {{ address_fields.phone }}</p>
+</span>
+<!-- 2.7 Dirección de la empresa de facturación Finales -->
+```
+
+
+
+### Email de la compañía de facturación
+Ahora colocamos la dirección de correo electrónico, como pidió el cliente para este ejemplo.
+
+EN:
+
+```
+<!-- 2.8 Invoicing company email Begins -->
+<span class="company_email">
+<p class="company_email">{{ address_fields.email_id}} /</p>
+</span>
+<!-- 2.8 Invoicing company email Ends -->
+```
+
+ES:
+
+```
+<2.8 La facturación del correo electrónico de la compañía comienza...
+<span class="company_email">
+<p class="company_email">{{{ address_fields.email_id}} /</p>
+</span>
+<!-- 2.8 Facturación del correo electrónico de la compañía Termina -->
+```
+
+### Website de la compañía de facturación
+Otro requisito de nuestro cliente es tener el sitio web listado.
+
+EN: 
+
+```
+<!-- 2.9 Invoicing company website Begins -->
+<span class="company_website">
+<p class="company_website">{{ company_fields.website}}</p>
+</span>
+<!-- 2.9 Invoicing company website Ends -->
+```
+
+ES:
+
+```
+<!-- 2.9 La página web de la compañía de facturación comienza -->
+<span class="company_website">
+<p class="company_website">{{{ company_fields.website}}</p>
+</span>
+<2.9 La página web de la compañía de facturación termina...
+```
+
+
+
+### Nombre de la compañía de facturación
+El nombre
+
+EN:
+
+```
+<!-- 3.0 Invoicing company name Begins -->
+<span class="doc-nombre-empresa">
+<p class="doc-nombre-empresa">{{ doc.company }}</p>
+</span>
+<!-- 3.0 Invoicing company name Ends -->
+```
+
+ES:
+
+```
+<!-- 3.0 El nombre de la compañía de facturación comienza -->
+<span class="doc-nombre-empresa">
+<p class="doc-nombre-empresa">{{{ doc.company }}</p>
+</span>
+<!-- 3.0 Nombre de la compañía de facturación Termina -->
+```
+
+
+
+### Compañía de facturación Identificación fiscal(NIT)
+Un requisito para las facturas emitidas en Guatemala, la empresa emisora debe imprimir su identificación fiscal.
+
+EN:
+
+```
+<!-- 3.1 Invoicing company Tax ID Begins -->
+<span class="doc-tax-id-empresa">
+<p class="doc-tax-id-empresa">NIT: {{ company_fields.nit_face_company}}</p>
+</span>
+<!-- 3.1 Invoicing company Tax ID Ends -->
+```
+
+ES:
+
+```
+<!-- 3.1 Facturación de la empresa Empieza la identificación fiscal -->
+<span class="doc-tax-id-empresa">
+<p class="doc-tax-id-empresa">NIT: {{ company_fields.nit_face_company}}</p>
+</span>
+<!-- 3.1 Facturación de la empresa Fin de la identificación fiscal -->
+```
+
+
+
+### Fecha del documento
+Usé esta referencia: [Python Formateando una fecha en Jinja](https://stackoverflow.com/questions/4830535/python-how-do-i-format-a-date-in-jinja2), sin embargo frappe tiene su propio método de formateo de fechas que usamos aquí.
+
+EN:
+
+```
+<!-- 3.1 Posting Date Begins -->
+<span class="fecha-documento">
+<p class="fecha-documento">LUGAR Y FECHA: {{ address_fields.city }}, {{ doc.get_formatted("posting_date") }}</p>
+</span>
+<!-- 3.1 Posting Date Ends -->
+```
+
+ES:
+
+```
+<!-- 3.1 La fecha de publicación comienza -->
+<span class="fecha-documento">
+<p class="fecha-documento">LUGAR Y FECHA: {{ address_fields.city }}, {{ doc.get_formatted("posting_date") }}</p>
+</span>
+<!-- 3.1 La fecha de publicación termina -->
+```
+
+### Nombre del cliente, dirección e identificación del contribuyente(NIT)
+Aquí imprimimos el nombre del cliente, la dirección de facturación y la identificación del contribuyente.  Es importante que configure la dirección del cliente con el cheque de "es la dirección de facturación", de lo contrario no aparecerá aquí.
+
+EN:
+
+```
+<!-- 3.2 Customer name Begins -->
+<span class="razon-social">
+<p class="razon-social">NOMBRE: {{ doc.customer_name }}</p>
+</span>
+<!-- 3.2 Customer name Ends -->
+
+<!-- 3.3 Customer address Begins -->
+<span class="direccion">
+<p class="direccion">DIRECCIÓN: {{ doc.billing_address }}</p>
+</span>
+<!-- 3.3 Customer address Ends -->
+
+<!-- 3.4 Customer Taxpayer ID Begins -->
+<span class="nit">
+<p class="nit">NIT: {{ frappe.db.get_value("Customer", doc.customer, "tax_id") }}</p>
+</span>
+<!-- 3.4 Customer Taxpayer ID Ends -->
+```
+
+ES:
+
+```
+<!-- 3.2 El nombre del cliente comienza -->
+<span class="razon-social">
+<p class="razon-social">NOMBRE: {{ doc.nombre_del_cliente }}</p>
+</span>
+<!-- 3.2 El nombre del cliente termina -->
+
+<!-- 3.3 La dirección del cliente comienza -->
+<span class="direccion">
+<p class="direccion">DIRECCION: {{ doc.billing_address }}</p>
+</span>
+<!-- 3.3 La dirección del cliente termina -->
+
+<!-- 3.4 Comienza la identificación de cliente-contribuyente -->
+<span class="nit">
+<p class="nit">NIT: {{ frappe.db.get_value("Cliente", doc.cliente, "tax_id") }}</p>
+</span>
+<!-- 3.4 La identificación del cliente y el contribuyente termina -->
+```
+
+
+
+### Artículo de la tabla
+Aquí es donde la mayor parte de la magia ocurre con Jinja, y donde su poder te permite imprimir líneas condicionalmente usando un bucle de for.
+
+EN:
+
+```
+<!-- 3.5 Item Table Begins -->
+<span class="articulos">
+    <table class="items-example">
+        <tbody>
+            <tr>
+                <td class="cantidad-header"><p class="descripcion-header">CANTIDAD</p></td>
+                <td class="descripcion-header"><p class="descripcion-header">DESCRIPCIÓN</p></td>
+                <td class="precio_unitario-header"><p class="precio_unitario-header">PRECIO UNITARIO</p></td>
+                <td class="valor_subtotal-header"><p class="valor_subtotal-header">VALOR</p></td>
+            </tr>
+            {%- for item in doc.items  -%}
+            <tr>
+                <td class="cantidad"><p class="cantidad">{{ item.qty }}</p></td>
+                <td class="descripcion">
+                <p class="descripcion">
+                {%- if item.item_name != item.item_code -%}
+                {{ item.item_name }}{%- endif -%}
+                </p>
+                </td>
+                <td class="precio_unitario"><p class="precio_unitario">{{ item.get_formatted("rate") }}</p></td>
+                <td class="valor_subtotal"><p class="valor_subtotal">{{ item.get_formatted("amount") }}</p></td>
+            </tr>
+                {%- endfor -%}
+        </tbody>
+    </table>
+    <table class="items-example-footer">
+        <tbody>
+            <tr><td></td></tr>
+        </tbody>
+    </table>
+</span>
+<!-- 3.5 Item Table Ends -->
+```
+
+ES:
+
+```
+<!-- 3.5 La tabla de artículos comienza -->
+<span class="articulos">
+    <table class="items-example">
+        <cuerpo>
+            <tr>
+                <td class="cantidad-header"><p class="descripcion-header">CANTIDAD</p></td>
+                <td class="descripcion-header"><p class="descripcion-header">DESCRIPCIÓN</p></td>
+                <td class="precio_unitario-header"><p class="precio_unitario-header">PRECIO UNITARIO</p></td>
+                <td class="valor_subtotal-header"><p class="valor_subtotal-header">VALOR</p></td>
+            </tr>
+            {%- para el artículo en doc.items -%}
+            <tr>
+                <td class="cantidad"><p class="cantidad">{{{ item.qty }}</p></td>
+                <td class="descripcion">
+                <p class="descripcion">
+                {%- si nombre_de_artículo!= código_de_artículo -%}
+                {{ item.item_name }}{%- endif -%}
+                </p>
+                </td>
+                <td class="precio_unitario"><p class="precio_unitario">{{{ item.get_formatted("rate") }}</p></td>
+                <td class="valor_subtotal"><p class="valor_subtotal">{{ item.get_formatted("amount") }}</p></td>
+            </tr>
+                {%- endfor -%}
+        </cuerpo>
+    </tabla>
+    <table class="items-example-footer">
+        <cuerpo>
+            <tr><td></td></tr>
+        </cuerpo>
+    </tabla>
+</span>
+<!-- 3.5 Fin de la tabla de artículos -->
+```
+
+
+
+### Total en la sección de palabras
+Esta sección encierra todos los artículos, y es el pie de la tabla.
+
+EN:
+
+```
+<!-- 3.6 Total in Words Begins -->
+<span class="total-en-letras">
+    <!-- ### We opted to cut the first three letters of the format that ERPNext provides for monetary amounts (Three letter code) for this customer, since they will not be accepting any payments in other currencies. ## -->
+    <!-- ### It is not affected the Global default of "Hide Currency Symbol" / "Ocultar el símbolo de moneda"## , this is why we used it. -->
+    {% set in_words_without_first_3 = doc.get_formatted("base_in_words") %}
+    {% set en_letras_length = in_words_without_first_3|length %}
+    {% set en_letras_limpio = in_words_without_first_3[3:en_letras_length] %}
+    <p class="total-en-letras">CANTIDAD EN LETRAS: {{ en_letras_limpio }}</p>
+</span>
+<!-- 3.6 Total in Words Ends -->
+```
+
+ES:
+
+```
+<!-- 3.6 El total en palabras comienza -->
+<span class="total-en-letras">
+    <Optamos por cortar las tres primeras letras del formato que ERPNext proporciona para las cantidades monetarias (Código de tres letras) para este cliente, ya que no aceptarán ningún pago en otras monedas. ## -->
+    <!-- ### No está afectado el defecto global de "Ocultar el símbolo de moneda" / "Ocultar el símbolo de moneda "## , por eso lo usamos. -->
+    {% set in_words_without_first_3 = doc.get_formatted("base_in_words") %}
+    {% set en_letras_longitud = in_words_without_first_3|longitud %}
+    {% set en_letras_limpio = in_words_without_first_3[3:en_letras_length] %}
+    <p class="total-en-letras">CANTIDAD EN LETRAS: {{ en_letras_limpio }}</p>
+</span>
+<!-- 3.6 Total en palabras termina -->
+```
+
+
+
+### Grand total
+Este es el total de la factura en números.
+
+EN:
+
+```
+<!-- 3.7 Grand Total Begins -->
+<span class="total">
+<p class="total">TOTAL {{ doc.get_formatted("grand_total") }}</p>
+</span>
+<!-- 3.7 Grand Total Ends -->
+```
+
+ES:
+
+```
+<!-- 3.7 El gran total comienza -->
+<span class="total">
+<p class="total">TOTAL {{ doc.get_formatted("grand_total") }}</p>
+</span>
+<!-- 3.7 Grandes finales totales -->
+```
+
+### Digital Signature and other Fiscally required data
+La firma digital de las facturas que se validaron con la autoridad fiscal mediante un servicio de pago, requisito para la impresión en papel normal.
+
+EN:
+
+```
+<!-- 3.8 Digital Signature Begins -->
+<span class="cae">
+<p class="cae">{%- if doc.cae_factura_electronica != None -%}
+{{ firma_digital }} {{ doc.cae_factura_electronica }}{%- endif -%}</p>
+</span>
+<!-- 3.8 Digital Signature Ends -->
+
+<!-- 3.9 Fiscally required data Begins -->
+<span class="resolucion">
+<p class="resolucion">{{ dte_part1 }}{{ config_series_fields.numero_resolucion }}{{ dte_part2 }}{{ config_series_fields.fecha_resolucion }}{{ dte_part3 }}{{ config_series_fields.secuencia_infile }}{{ dte_part4 }} 1 {{ dte_part5 }} 1000000 {{ dte_part6 }} INFILE {{ dte_part7 }} {{ config_facelec.nit_gface}}</p>
+</span>
+<!-- 3.9 Fiscally required data Ends -->
+```
+
+ES:
+
+```
+<3.8 La firma digital comienza...
+<span class="cae">
+<p class="cae">{%- if doc.cae_factura_electronica != None -%}
+{{ firma_digital }} {{ doc.cae_factura_electronica }}{%- endif -%}</p>
+</span>
+<3.8 La firma digital termina...
+
+<!-- 3.9 Los datos requeridos fiscalmente comienzan -->
+<span class="resolucion">
+<p class="resolucion">{{{{ dte_part1 }}{{{ config_series_fields.numero_resolucion }}{{{ dte_part2 }}{{{ config_series_fields.fecha_resolucion }}{{{ dte_part3 }}{{{ config_series_fields.secuencia_infile }}{{{ dte_part4 }} 1 {{ dte_part5 }} 1000000 {{ dte_part6 }} INFILE {{ dte_part7 }} {{ config_facelec.nit_gface}}</p>
+</span>
+<!-- 3.9 Datos requeridos fiscalmente Finales -->
+```
+
+
+
+### Cerrando todos los elementos HTML restantes
+Finalmente, cierra la tabla `</div>` y el contenedor principal `</div>` para el documento.
+
+```
+</div>
+</div>
+```
+
+
+
+## Conclusión
+Hasta ahora, este documento ha cubierto algunos de los elementos más esenciales para una factura legalmente conforme. Está claro que no es trivial, y la cantidad de código escrito es mucho.  Este es mi código inicial ampliado, y seguramente puede ser acortado y hecho más conciso.  Opté por compartir esta versión porque muestra la posibilidad de cambiar cada detalle que desees.
+
+
+
+## Beneficios de estos métodos
+1. Puede crear un formato de impresión que permita la impresión en un formato de factura existente. Si mide la página existente y las posiciones de los elementos y transfiere esas medidas aquí, podrá imprimirlas con precisión.
+2. A pesar de la longitud, y de no ser una práctica óptima, es una metodología efectiva y altamente controlable. Utilícela sólo como base para crear sus propios formatos de impresión Jinja. No es de ninguna manera un método definitivo, sino más bien una propuesta de una práctica que nos dio excelentes resultados.
+
+
+
+## Consejos para el uso de estos métodos
+1. Siéntase libre de cambiar, mezclar y combinar los elementos de este tutorial según sus necesidades. Inicialmente sugiero cambiar la ubicación de un elemento en la declaración de estilo CSS, y luego ver el resultado. Luego trabajar desde allí para moverlo por la página, cambiar el ancho, alto, colores, fuentes, imágenes, etc. para que puedas reflejar mejor lo que quieres imprimir.  Para un formato preimpreso, cambia el borde de la tabla CSS a 0, para que sólo se imprima el texto.
+2. Si utiliza una impresora monocromática (térmica o de otro tipo), utilice colores de alto contraste: Negro sobre blanco, etc. Sin embargo, no he probado esto en una impresora de alto contraste, y hago prueba y error.
+
+
+
+## Sugerencias y comentarios
+Si no está de acuerdo con alguna parte de esto, las críticas serán bienvenidas a continuación, pero sólo como una sugerencia de funcionamiento efectivo. _La crítica por el bien de la crítica no es bienvenida_, ya que nuestro objetivo es mejorar este proceso para el beneficio del usuario. Ahorremos cualquier frustración y centrémonos en mejores prácticas para simplificar esto.
+
+
+
+## Referencias
+
+[Diseño del formato de impresión de los documentos preimpresos - Foros de discusión de ERPNext](https://discuss.erpnext.com/t/designing-print-format-for-pre-printed-papers/20273)
 
