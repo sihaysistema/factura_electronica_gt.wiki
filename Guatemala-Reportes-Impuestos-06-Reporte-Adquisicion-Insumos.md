@@ -20,26 +20,24 @@ Guia inicial
 3. Se crea el item de compra.
    
 Guia de uso
-* Se crea una factura de compra listando el proveedor y los insumos adquiridos, al valor real del bien, SIN IVA, con su tabla de impuestos previamente configurada.
+* Se crea una factura de compra listando el proveedor y los insumos adquiridos, al valor real del bien, SIN IVA, con su tabla de impuestos previamente configurada. Ésta se guarda en estado Borrador o Draft.
 * Utilizando el botón de acciones correspondiente, se crea una Constancia de Adquisición de Insumos (CADI) la cual automáticamente indicará:
-1. Nombre del documento que se emite  (CADIP)
-2. Numeración Correlativa del documento (asignada por SAT)
-3. Nombre completo del emisor (razón o denominación social)
-4. Domicilio fiscal del emisor
-5. Nombre comercial de la empresa del emisor
-6. Domicilio comercial del emisor
-7. NIT del emisor
-8. Numero y fecha de resolución en la que el emisor fue calificado al amparo de los establecido en el Decreto 29-89 del Congreso de la República, emitida por el Ministerio de Economía
-9. Lugar y fecha de emision del documento
-10. Nombre completo (razón o denominación social) del proveedor
-11. NIT del proveedor
-12. Nombre comercial de la empresa del proveedor
+1. Nombre del documento que se emite  (CADIP) - OK DocType name.
+2. Numeración Correlativa del documento (asignada por SAT) - OK `naming_series`
+3. Nombre completo del emisor (razón o denominación social) - OK `company`
+4. Domicilio fiscal del emisor - `company_address_name`, `company_address_text`
+5. Nombre comercial de la empresa del emisor `company`
+6. Domicilio comercial del emisor `billing_address_name`, `billing_address_text`
+7. NIT del emisor - OK `tax_id`
+8. Numero y fecha de resolución en la que el emisor fue calificado al amparo de lo establecido en el Decreto 29-89 del Congreso de la República, emitida por el Ministerio de Economía `resolution_number`, `resolution_date`
+9. Lugar y fecha de emision del documento `country_of_issue`
+10. Nombre completo (razón o denominación social) del proveedor `supplier`
+11. NIT del proveedor `supplier_tax_id`
+12. Nombre comercial de la empresa del proveedor - PENDIENTE
 13. Descripción de la mercancía comprada (insumo local) - se puede anexar un listado describiendo la mercancía comprada.
-14. Valor total de lo facturado
-15. Firma del propietario o representante legal del emisor
-16. Rango de la numeración autorizada
-17. Numero y fecha de la emisión de la resolución de autorización de emisión de las Constancias de Adquisición de Insumos de Producción
+14. Valor total de lo facturado `grand_total`
+15. Firma del propietario o representante legal del emisor ??
+16. Rango de la numeración autorizada 
+17. Numero y fecha de la emisión de la resolución de autorización de emisión de las Constancias de Adquisición de Insumos de Producción.  `cadi_resolution_number`  , `cadi_resolution_date`
 18. La siguiente leyenda:
 “La presente no constituye constancia de exención del Impuesto al Valor Agregado”
-
-
